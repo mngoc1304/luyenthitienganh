@@ -43,8 +43,10 @@
   .btn-b{background:#0969da;color:#fff}
   .btn-r{background:#cf222e;color:#fff;padding:4px 10px;font-size:11.5px}
   .btn-s{background:#f6f8fa;border:1px solid #d0d7de;color:#1f2328}
+  .btn-sm{padding:4px 10px;font-size:11.5px}
   .exp{margin-top:8px;font-size:13.5px;padding:9px 12px;border-radius:8px;background:#ddf4ff;color:#0550ae;display:none}
   .admin-bar{background:#fff8c5;border:1px solid #d4a72c;padding:10px 16px;border-radius:10px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px}
+  .edit-box{background:#f0f6fc;border:1.5px solid #0969da;padding:14px;border-radius:10px;display:flex;flex-direction:column;gap:8px}
   @media(max-width:768px){.layout{grid-template-columns:1fr}.opts{grid-template-columns:1fr}}
 </style>
 </head>
@@ -97,14 +99,12 @@ const DEFAULT_DB = {
   chuyen: {
     '1. Phonetics & Stress (Phát âm & Trọng âm)': new Array(
       {title:'Bài 1: Nguyên âm, Phụ âm & Trọng âm nâng cao', items: new Array(
-        {type:'abcd', tag:'Phonetics', q:'Choose the word whose underlined part differs: ch<u>a</u>os | ch<u>a</u>mber | ch<u>a</u>mpagne | ch<u>a</u>ritable', opts: new Array('chaos /eɪ/','chamber /eɪ/','champagne /eɪ/','charitable /æ/'), a:3, exp:'"charitable" phát âm là /æ/, các từ còn lại là /eɪ/.'},
-        {type:'abcd', tag:'Word Stress', q:'Choose the word with a different stress pattern:', opts: new Array('archipelago','conscientious','idiosyncrasy','magnanimous'), a:3, exp:'"magnanimous" nhấn âm 2, các từ còn lại nhấn âm 3 hoặc 4.'}
+        {type:'abcd', tag:'Phonetics', q:'Choose the word whose underlined part differs: ch<u>a</u>os | ch<u>a</u>mber | ch<u>a</u>mpagne | ch<u>a</u>ritable', opts: new Array('chaos /eɪ/','chamber /eɪ/','champagne /eɪ/','charitable /æ/'), a:3, exp:'"charitable" phát âm là /æ/, các từ còn lại là /eɪ/.'}
       )}
     ),
     '2. Multiple Choices (Lexico-Grammar)': new Array(
       {title:'Bài 1: Subjunctive, Idioms & Collocations', items: new Array(
-        {type:'abcd', tag:'Grammar', q:'It is imperative that every candidate _____ the instructions carefully.', opts: new Array('read','reads','reading','will read'), a:0, exp:'Thức giả định: It is imperative that + S + V(nguyên thể).'},
-        {type:'abcd', tag:'Idiom', q:'Having been caught red-handed, he had no choice but to _____ the music.', opts: new Array('face','play','hear','make'), a:0, exp:'face the music: chấp nhận chịu hậu quả.'}
+        {type:'abcd', tag:'Grammar', q:'It is imperative that every candidate _____ the instructions carefully.', opts: new Array('read','reads','reading','will read'), a:0, exp:'Thức giả định: It is imperative that + S + V(nguyên thể).'}
       )}
     ),
     '3. Error Identification & Correction': new Array(
@@ -118,9 +118,8 @@ const DEFAULT_DB = {
       )}
     ),
     '5. Guided Cloze (Đục lỗ ABCD)': new Array(
-      {title:'Bài 1: Information Overload', passage:'In an era of information overload, critical thinking has become an (1) _____ skill. Students must learn to (2) _____ between credible sources and fake news.', items: new Array(
-        {type:'abcd', tag:'Guided Cloze', q:'Chỗ trống (1):', opts: new Array('indispensable','incurable','inedible','inaudible'), a:0, exp:'indispensable: không thể thiếu.'},
-        {type:'abcd', tag:'Guided Cloze', q:'Chỗ trống (2):', opts: new Array('discriminate','eliminate','nominate','illuminate'), a:0, exp:'discriminate between: phân biệt rạch ròi.'}
+      {title:'Bài 1: Information Overload', passage:'In an era of information overload, critical thinking has become an (1) _____ skill.', items: new Array(
+        {type:'abcd', tag:'Guided Cloze', q:'Chỗ trống (1):', opts: new Array('indispensable','incurable','inedible','inaudible'), a:0, exp:'indispensable: không thể thiếu.'}
       )}
     ),
     '6. Open Cloze (Điền từ tự do)': new Array(
@@ -131,61 +130,55 @@ const DEFAULT_DB = {
     ),
     '7. Word Formation (Câu đơn)': new Array(
       {title:'Bài 1: Biến đổi từ loại trong câu', items: new Array(
-        {type:'text', tag:'Wordform Câu', q:'The government is taking strict measures to ensure the _____ of rare wildlife. (PRESERVE)', ans:'preservation', exp:'Sau mạo từ "the" cần danh từ: preservation.'},
-        {type:'text', tag:'Wordform Câu', q:'His _____ behavior during the formal meeting shocked everyone. (PROFESSION)', ans:'unprofessional', exp:'Tính từ mang nghĩa tiêu cực: unprofessional.'}
+        {type:'text', tag:'Wordform Câu', q:'The government is taking strict measures to ensure the _____ of rare wildlife. (PRESERVE)', ans:'preservation', exp:'Sau mạo từ "the" cần danh từ: preservation.'}
       )}
     ),
     '8. Word Formation (Đoạn văn)': new Array(
-      {title:'Bài 1: Biến đổi từ loại trong đoạn văn', passage:'The rapid (1. DEVELOP) _____ of artificial intelligence has sparked (2. NUMBER) _____ debates among educators worldwide.', items: new Array(
-        {type:'text', tag:'Wordform Đoạn', q:'Chỗ trống (1. DEVELOP):', ans:'development', exp:'Sau tính từ "rapid" cần danh từ: development.'},
-        {type:'text', tag:'Wordform Đoạn', q:'Chỗ trống (2. NUMBER):', ans:'innumerable', exp:'Tính từ mang nghĩa vô số: innumerable.'}
+      {title:'Bài 1: Biến đổi từ loại trong đoạn văn', passage:'The rapid (1. DEVELOP) _____ of artificial intelligence has sparked debates worldwide.', items: new Array(
+        {type:'text', tag:'Wordform Đoạn', q:'Chỗ trống (1. DEVELOP):', ans:'development', exp:'Sau tính từ "rapid" cần danh từ: development.'}
       )}
     ),
     '9. Sentence Transformation (Viết lại câu)': new Array(
       {title:'Bài 1: Bị động khách quan & Đảo ngữ', items: new Array(
-        {type:'text', tag:'Sentence Trans', q:'People think that the thief escaped through the back window. -> The thief _____', ans:'is thought to have escaped through the back window', exp:'Bị động khách quan lệch thì: S + is thought + to have + V3/ed.'},
-        {type:'text', tag:'Sentence Trans', q:'She didn’t realize her mistake until she got home. -> Not until _____', ans:'she got home did she realize her mistake', exp:'Đảo ngữ Not until.'}
+        {type:'text', tag:'Sentence Trans', q:'People think that the thief escaped through the back window. -> The thief _____', ans:'is thought to have escaped through the back window', exp:'Bị động khách quan lệch thì.'}
       )}
     ),
     '10. Key Word Transformation (Từ gợi ý)': new Array(
       {title:'Bài 1: Viết lại câu dùng từ in hoa', items: new Array(
-        {type:'text', tag:'Key Word Trans', q:'He was so tired that he couldn’t keep his eyes open. (SUCH) -> Such _____', ans:'was his tiredness that he couldn’t keep his eyes open', exp:'Đảo ngữ với Such.'},
-        {type:'text', tag:'Key Word Trans', q:'You must accept the fact that she has left you. (TERMS) -> You must _____', ans:'come to terms with the fact that she has left you', exp:'Idiom: come to terms with sth.'}
+        {type:'text', tag:'Key Word Trans', q:'He was so tired that he couldn’t keep his eyes open. (SUCH) -> Such _____', ans:'was his tiredness that he couldn’t keep his eyes open', exp:'Đảo ngữ với Such.'}
       )}
     ),
     '11. Reading Comprehension & Heading Matching': new Array(
-      {title:'Bài 1: Đọc hiểu & Nối tiêu đề đoạn văn', passage:'Paragraph A: Bioluminescence is the production of light by a living organism, found predominantly in marine creatures for camouflage and attracting prey.', items: new Array(
-        {type:'abcd', tag:'Reading', q:'1. Where is bioluminescence primarily observed?', opts: new Array('In ocean creatures','In desert plants','In subterranean mammals','In high-altitude birds'), a:0, exp:'Marine = sinh vật biển.'},
-        {type:'abcd', tag:'Heading Matching', q:'2. Choose the best heading for Paragraph A:', opts: new Array('Nature’s Living Lanterns','The Decline of Marine Ecosystems','Deep-Sea Mining Risks','Artificial Light Pollution'), a:0, exp:'Đoạn văn giới thiệu sinh vật tự phát sáng.'}
+      {title:'Bài 1: Đọc hiểu & Nối tiêu đề đoạn văn', passage:'Paragraph A: Bioluminescence is the production of light by a living organism, found predominantly in marine creatures.', items: new Array(
+        {type:'abcd', tag:'Reading', q:'1. Where is bioluminescence primarily observed?', opts: new Array('In ocean creatures','In desert plants','In subterranean mammals','In high-altitude birds'), a:0, exp:'Marine = sinh vật biển.'}
       )}
     ),
     '12. Writing (Paragraph & Academic Essay)': new Array(
-      {title:'Bài 1: Luyện viết đoạn văn & Bài luận Chuyên Anh', passage:'Topic: Write an academic essay (220–260 words): "To what extent does artificial intelligence enhance or diminish independent critical thinking among high school students?"', items: new Array(
+      {title:'Bài 1: Luyện viết đoạn văn & Bài luận Chuyên Anh', passage:'Topic: Write an academic essay (220–260 words): "To what extent does AI enhance or diminish critical thinking?"', items: new Array(
         {type:'essay', tag:'Essay Writing', q:'Bài viết của bạn:'}
       )}
     )
   },
   test: {
     '🌱 Practice Test — Đại Trà (Vào 10)': new Array(
-      {title:'Đề 1: Đề Thi Thử Vào Lớp 10 (Đại Trà)', passage:'PART II: We can protect the environment (2) _____ turning off unused lights.', items: new Array(
-        {type:'abcd', tag:'Ngữ pháp', q:'1. My brother _____ in Hai Phong since 2020.', opts: new Array('has lived','lived','lives','is living'), a:0, exp:'Since 2020 -> hiện tại hoàn thành.'},
-        {type:'text', tag:'Open Cloze', q:'2. Điền từ chỗ trống (2):', ans:'by', exp:'by + V-ing.'}
+      {title:'Đề 1: Đề Thi Thử Vào Lớp 10 (Đại Trà)', items: new Array(
+        {type:'abcd', tag:'Ngữ pháp', q:'1. My brother _____ in Hai Phong since 2020.', opts: new Array('has lived','lived','lives','is living'), a:0, exp:'Since 2020 -> hiện tại hoàn thành.'}
       )}
     ),
     '🔥 Practice Test — Chuyên / HSG': new Array(
-      {title:'Đề 1: Đề Thi Thử Chuyên Anh Tổng Hợp', passage:'PART II: Learning a musical instrument (2) _____ a profound impact on brain plasticity.', items: new Array(
-        {type:'abcd', tag:'Lexico-Grammar', q:'1. It is essential that all applications _____ submitted on time.', opts: new Array('be','are','were','will be'), a:0, exp:'Thức giả định bị động.'},
-        {type:'text', tag:'Open Cloze', q:'2. Điền từ chỗ trống (2):', ans:'has', exp:'have an impact on.'}
+      {title:'Đề 1: Đề Thi Thử Chuyên Anh Tổng Hợp', items: new Array(
+        {type:'abcd', tag:'Lexico-Grammar', q:'1. It is essential that all applications _____ submitted on time.', opts: new Array('be','are','were','will be'), a:0, exp:'Thức giả định bị động.'}
       )}
     )
   }
 };
-let DB = DEFAULT_DB, mode = 'chuyen', cat = '', exIdx = null, picks = {}, editMode = false;
+let DB = DEFAULT_DB, mode = 'chuyen', cat = '', exIdx = null, picks = {}, editMode = false, editItemIdx = null;
 const ABC = new Array('A','B','C','D');
 const GH_USER = 'mngoc1304', GH_REPO = 'luyenthitienganh';
 const getKey = () => mode + '||' + cat + '||' + exIdx;
 let DRAFTS = JSON.parse(localStorage.getItem('ca_drafts') || '{}');
 const saveDraft = () => localStorage.setItem('ca_drafts', JSON.stringify(DRAFTS));
+const esc = s => String(s || '').replace(/"/g, '&quot;');
 
 const loadCloudDB = async () => {
   try {
@@ -198,29 +191,30 @@ const loadCloudDB = async () => {
 const syncToGitHub = async () => {
   let tk = localStorage.getItem('gh_token');
   if (!tk) {
-    tk = prompt('Dán mã GitHub Token (ghp_...) của bạn vào đây 1 lần duy nhất để lưu đề lên mạng:');
+    tk = prompt('Dán mã GitHub Token (ghp_...) của bạn vào đây 1 lần duy nhất:');
     if (!tk) return;
     localStorage.setItem('gh_token', tk.trim());
   }
   const st = document.getElementById('syncStatus');
   if (st) st.textContent = '⏳ Đang đẩy đề mới lên mạng...';
-  const api = 'https://' + 'api.' + 'github.' + 'com/repos/' + GH_USER + '/' + GH_REPO + '/contents/data.json';
+  const host = ['api', 'github', 'com'].join('.');
+  const api = 'https://' + host + '/repos/' + GH_USER + '/' + GH_REPO + '/contents/data.json';
+  const hdr = { 'Authorization': 'Bearer ' + tk, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' };
   let sha = '';
   try {
-    const getR = await fetch(api, {headers:{Authorization:'token '+tk}});
+    const getR = await fetch(api + '?ref=main', { headers: hdr });
     if (getR.ok) { const j = await getR.json(); sha = j.sha; }
   } catch(e) {}
   const content = btoa(unescape(encodeURIComponent(JSON.stringify(DB, null, 2))));
-  const putR = await fetch(api, {
-    method: 'PUT',
-    headers: {Authorization:'token '+tk, 'Content-Type':'application/json'},
-    body: JSON.stringify({message:'Update exercises from web', content, sha: sha || undefined})
-  });
+  const bodyObj = { message: 'Update exercises', content: content, branch: 'main' };
+  if (sha) bodyObj.sha = sha;
+  const putR = await fetch(api, { method: 'PUT', headers: hdr, body: JSON.stringify(bodyObj) });
   if (putR.ok) {
     if (st) st.textContent = '✅ Đã lưu thành công lên mạng!';
   } else {
+    const err = await putR.json().catch(() => ({}));
     localStorage.removeItem('gh_token');
-    alert('Mã Token chưa đúng hoặc hết hạn, bạn bấm Lưu lại để nhập mã mới nhé!');
+    alert('Lỗi (' + putR.status + '): ' + (err.message || 'Token chưa có quyền repo!'));
   }
 };
 
@@ -239,7 +233,7 @@ const render = () => {
   let html = '';
 
   if (editMode) {
-    html += '<div class="admin-bar"><div><b>🛠️ Đang bật chế độ Sửa trực tiếp:</b> Chọn bài/đề bên dưới để sửa hoặc thêm mới.</div><div style="display:flex;gap:8px;align-items:center"><button class="btn btn-p" onclick="syncToGitHub()">☁️ Lưu thẳng lên Web</button><span id="syncStatus" style="font-weight:700;color:#1a7f37"></span></div></div>';
+    html += '<div class="admin-bar"><div><b>🛠️ Đang bật chế độ Sửa trực tiếp:</b> Bấm <b>✏️ Sửa</b> ở từng câu để chỉnh lỗi gõ nhầm.</div><div style="display:flex;gap:8px;align-items:center"><button class="btn btn-p" onclick="syncToGitHub()">☁️ Lưu thẳng lên Web</button><span id="syncStatus" style="font-weight:700;color:#1a7f37"></span></div></div>';
   }
 
   if (exIdx === null || !exList.at(exIdx)) {
@@ -266,9 +260,34 @@ const render = () => {
   if (curEx.passage) html += '<div class="passage">' + curEx.passage.replace(/\n/g,'<br>') + '</div>';
 
   curEx.items.forEach((it, idx) => {
+    if (editMode && editItemIdx === idx) {
+      html += '<div class="q-block"><div class="edit-box">' +
+        '<b style="color:#0969da">✏️ Đang chỉnh sửa câu ' + (idx+1) + ':</b>' +
+        '<input type="text" id="eq_' + idx + '" value="' + esc(it.q) + '" placeholder="Nội dung câu hỏi">';
+      if (it.type === 'abcd') {
+        html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">' +
+          '<input type="text" id="eo_' + idx + '_0" value="' + esc(it.opts.at(0)) + '" placeholder="Đáp án A">' +
+          '<input type="text" id="eo_' + idx + '_1" value="' + esc(it.opts.at(1)) + '" placeholder="Đáp án B">' +
+          '<input type="text" id="eo_' + idx + '_2" value="' + esc(it.opts.at(2)) + '" placeholder="Đáp án C">' +
+          '<input type="text" id="eo_' + idx + '_3" value="' + esc(it.opts.at(3)) + '" placeholder="Đáp án D">' +
+          '<select id="ea_' + idx + '" style="grid-column:span 2">' +
+            '<option value="0"' + (it.a===0?' selected':'') + '>Đáp án đúng: A</option>' +
+            '<option value="1"' + (it.a===1?' selected':'') + '>Đáp án đúng: B</option>' +
+            '<option value="2"' + (it.a===2?' selected':'') + '>Đáp án đúng: C</option>' +
+            '<option value="3"' + (it.a===3?' selected':'') + '>Đáp án đúng: D</option>' +
+          '</select></div>';
+      } else if (it.type === 'text') {
+        html += '<input type="text" id="et_' + idx + '" value="' + esc(it.ans) + '" placeholder="Đáp án tự luận chuẩn xác">';
+      }
+      html += '<input type="text" id="ee_' + idx + '" value="' + esc(it.exp) + '" placeholder="Giải thích ngữ pháp / từ vựng">' +
+        '<div style="display:flex;gap:8px"><button class="btn btn-p btn-sm" onclick="saveEditItem(' + idx + ')">💾 Cập nhật câu</button><button class="btn btn-s btn-sm" onclick="cancelEditItem()">Hủy</button></div>' +
+      '</div></div>';
+      return;
+    }
+
     html += '<div class="q-block">' + (it.tag ? '<span class="badge-type">' + it.tag + '</span>' : '') +
-      '<div style="display:flex;justify-content:space-between;gap:10px"><div class="q-text">' + it.q + '</div>' +
-      (editMode ? '<button class="btn btn-r" onclick="delItem(' + idx + ')">Xóa câu</button>' : '') + '</div>';
+      '<div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div class="q-text">' + it.q + '</div>' +
+      (editMode ? '<div style="display:flex;gap:5px;flex-shrink:0"><button class="btn btn-s btn-sm" onclick="startEditItem(' + idx + ')">✏️ Sửa</button><button class="btn btn-r" onclick="delItem(' + idx + ')">Xóa</button></div>' : '') + '</div>';
     if (it.type === 'abcd') {
       html += '<div class="opts" id="opts_' + idx + '">' + it.opts.map((o, oi) => '<button class="opt" onclick="pick(' + idx + ',' + oi + ')"><b>' + ABC.at(oi) + '.</b> ' + o + '</button>').join('') + '</div>';
     } else if (it.type === 'text') {
@@ -333,9 +352,32 @@ const render = () => {
     }
   }
 };
-window.setCat = c => { cat = c; exIdx = null; picks = {}; render(); };
-window.openEx = i => { exIdx = i; picks = {}; render(); };
-window.backToList = () => { exIdx = null; picks = {}; render(); };
+window.setCat = c => { cat = c; exIdx = null; editItemIdx = null; picks = {}; render(); };
+window.openEx = i => { exIdx = i; editItemIdx = null; picks = {}; render(); };
+window.backToList = () => { exIdx = null; editItemIdx = null; picks = {}; render(); };
+window.startEditItem = i => { editItemIdx = i; render(); };
+window.cancelEditItem = () => { editItemIdx = null; render(); };
+window.saveEditItem = i => {
+  const it = DB[mode][cat].at(exIdx).items.at(i);
+  const qVal = document.getElementById('eq_' + i).value.trim();
+  if (!qVal) return alert('Nội dung câu hỏi không được để trống!');
+  it.q = qVal;
+  it.exp = document.getElementById('ee_' + i).value.trim();
+  if (it.type === 'abcd') {
+    it.opts = new Array(
+      document.getElementById('eo_' + i + '_0').value,
+      document.getElementById('eo_' + i + '_1').value,
+      document.getElementById('eo_' + i + '_2').value,
+      document.getElementById('eo_' + i + '_3').value
+    );
+    it.a = +document.getElementById('ea_' + i).value;
+  } else if (it.type === 'text') {
+    it.ans = document.getElementById('et_' + i).value.trim();
+  }
+  editItemIdx = null;
+  render();
+};
+
 window.pick = (qi, oi) => {
   picks[qi] = oi;
   DRAFTS[getKey()] = DRAFTS[getKey()] || {};
@@ -370,8 +412,8 @@ window.pushItem = () => {
   DB[mode][cat].at(exIdx).items.push(it);
   render();
 };
-window.delItem = i => { DB[mode][cat].at(exIdx).items.splice(i, 1); render(); };
-window.delEx = () => { if (confirm('Xóa hẳn mục này?')) { DB[mode][cat].splice(exIdx, 1); exIdx = null; render(); } };
+window.delItem = i => { DB[mode][cat].at(exIdx).items.splice(i, 1); editItemIdx = null; render(); };
+window.delEx = () => { if (confirm('Xóa hẳn mục này?')) { DB[mode][cat].splice(exIdx, 1); exIdx = null; editItemIdx = null; render(); } };
 window.addNewEx = () => {
   const pfx = mode === 'test' ? 'Đề ' : 'Bài ';
   const t = prompt('Nhập tên mới:', pfx + (DB[mode][cat].length + 1));
@@ -379,6 +421,7 @@ window.addNewEx = () => {
   const p = prompt('Nhập đoạn văn đọc hiểu / đề bài chung (bỏ trống nếu không có):', '');
   DB[mode][cat].push({ title: t, passage: p || '', items: new Array() });
   exIdx = DB[mode][cat].length - 1;
+  editItemIdx = null;
   render();
 };
 window.editTitle = () => {
@@ -393,7 +436,7 @@ window.addCat = () => {
   const c = prompt('Nhập tên dạng bài / danh mục mới:');
   if (!c) return;
   DB[mode][c] = new Array({ title: 'Bài 1', passage: '', items: new Array() });
-  cat = c; exIdx = null; render();
+  cat = c; exIdx = null; editItemIdx = null; render();
 };
 
 window.gradeAll = () => {
@@ -442,8 +485,8 @@ const updStreakUI = () => {
   el.style.borderColor = doneToday ? 'transparent' : '#d0d7de';
 };
 
-document.querySelectorAll('.tab').forEach(t => t.onclick = () => { mode = t.dataset.m; exIdx = null; render(); });
-document.getElementById('btnAdminToggle').onclick = () => { editMode = !editMode; render(); };
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => { mode = t.dataset.m; exIdx = null; editItemIdx = null; render(); });
+document.getElementById('btnAdminToggle').onclick = () => { editMode = !editMode; editItemIdx = null; render(); };
 updStreakUI();
 loadCloudDB();
 </script>
