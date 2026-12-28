@@ -308,18 +308,62 @@ const render = () => {
 window.setCat = c => { cat = c; exIdx = null; picks = {}; render(); };
 window.openEx = i => { exIdx = i; picks = {}; render(); };
 window.backToList = () => { exIdx = null; picks = {}; render(); };
-window.pick = (qi, oi) => { picks[qi] = oi; new Array(...document.getElementById('opts_'+qi).children).forEach((b,i)=>b.classList.toggle('sel',i===oi)); };
+const getKey = () => mode + '||' + cat + '||' + exIdx;
+let DRAFTS = JSON.parse(localStorage.getItem('ca_drafts') || '{}');
+const saveDraft = () => localStorage.setItem('ca_drafts', JSON.stringify(DRAFTS));
+
+window.pick = (qi, oi) => {
+  picks[qi] = oi;
+  DRAFTS[getKey()] = DRAFTS[getKey()] || {};
+  DRAFTS[getKey()]['p_' + qi] = oi;
+  saveDraft();
+  new Array(...document.getElementById('opts_' + qi).children).forEach((b, i) => b.classList.toggle('sel', i === oi));
+};
+
+window.saveInp = (qi, val) => {
+  DRAFTS[getKey()] = DRAFTS[getKey()] || {};
+  DRAFTS[getKey()]['t_' + qi] = val;
+  saveDraft();
+};
+
+window.resetCurEx = () => {
+  delete DRAFTS[getKey()];
+  saveDraft();
+  picks = {};
+  render();
+};
+
+const restoreDraft = () => {
+  const d = DRAFTS[getKey()];
+  if (!d) return;
+  const items = DB[mode][cat].at(exIdx).items;
+  items.forEach((it, idx) => {
+    if (it.type === 'abcd' && d['p_' + idx] !== undefined) {
+      picks[idx] = d['p_' + idx];
+      const box = document.getElementById('opts_' + idx);
+      if (box && box.children.item(picks[idx])) box.children.item(picks[idx]).classList.add('sel');
+    } else if (it.type === 'text' && d['t_' + idx] !== undefined) {
+      const el = document.getElementById('inp_' + idx);
+      if (el) el.value = d['t_' + idx];
+    } else if (it.type === 'essay' && d['t_' + idx] !== undefined) {
+      const el = document.getElementById('ess_' + idx);
+      if (el) el.value = d['t_' + idx];
+    }
+  });
+};
+
 window.toggleNType = () => {
   const t = document.getElementById('nType').value;
-  document.getElementById('nAbcd').style.display = t==='abcd'?'grid':'none';
-  document.getElementById('nTxtBox').style.display = t==='text'?'block':'none';
+  document.getElementById('nAbcd').style.display = t === 'abcd' ? 'grid' : 'none';
+  document.getElementById('nTxtBox').style.display = t === 'text' ? 'block' : 'none';
 };
+
 window.pushItem = () => {
   const type = document.getElementById('nType').value, q = document.getElementById('nQ').value.trim(), exp = document.getElementById('nExp').value.trim();
   if (!q) return alert('Nhập nội dung câu hỏi trước nhé!');
-  let it = {type, q, exp};
+  let it = { type, q, exp };
   if (type === 'abcd') {
-    it.opts = new Array(document.getElementById('no0').value||'A', document.getElementById('no1').value||'B', document.getElementById('no2').value||'C', document.getElementById('no3').value||'D');
+    it.opts = new Array(document.getElementById('no0').value || 'A', document.getElementById('no1').value || 'B', document.getElementById('no2').value || 'C', document.getElementById('no3').value || 'D');
     it.a = +document.getElementById('nAnsIdx').value;
   } else if (type === 'text') {
     it.ans = document.getElementById('nAnsTxt').value.trim();
@@ -328,13 +372,14 @@ window.pushItem = () => {
   DB[mode][cat].at(exIdx).items.push(it);
   render();
 };
+
 window.delItem = i => { DB[mode][cat].at(exIdx).items.splice(i, 1); render(); };
 window.delEx = () => { if (confirm('Xóa hẳn bài này?')) { DB[mode][cat].splice(exIdx, 1); exIdx = null; render(); } };
 window.addNewEx = () => {
-  const t = prompt('Nhập tên bài mới (VD: Bài 6: Từ vựng nâng cao):', 'Bài ' + (DB[mode][cat].length + 1));
+  const t = prompt('Nhập tên bài mới:', 'Bài ' + (DB[mode][cat].length + 1));
   if (!t) return;
   const p = prompt('Nhập đoạn văn đọc hiểu / đề bài chung (bỏ trống nếu không có):', '');
-  DB[mode][cat].push({title:t, passage:p||'', items: new Array()});
+  DB[mode][cat].push({ title: t, passage: p || '', items: new Array() });
   exIdx = DB[mode][cat].length - 1;
   render();
 };
@@ -347,36 +392,45 @@ window.editTitle = () => {
   render();
 };
 window.addCat = () => {
-  const c = prompt('Nhập tên dạng bài / đề thi mới (VD: Practice Test 2):');
+  const c = prompt('Nhập tên dạng bài / đề thi mới:');
   if (!c) return;
-  DB[mode][c] = new Array({title:'Bài 1', passage:'', items: new Array()});
+  DB[mode][c] = new Array({ title: 'Bài 1', passage: '', items: new Array() });
   cat = c; exIdx = null; render();
 };
+
 window.gradeAll = () => {
   const items = DB[mode][cat].at(exIdx).items;
   let ok = 0, tot = 0;
   items.forEach((it, idx) => {
     if (it.type === 'abcd') {
       tot++;
-      const btns = new Array(...document.getElementById('opts_'+idx).children);
-      btns.forEach((b,i)=>{ b.classList.remove('sel'); if(i===it.a)b.classList.add('ok'); else if(picks[idx]===i)b.classList.add('no'); });
-      if (picks[idx]===it.a) ok++;
+      const btns = new Array(...document.getElementById('opts_' + idx).children);
+      btns.forEach((b, i) => { b.classList.remove('sel'); if (i === it.a) b.classList.add('ok'); else if (picks[idx] === i) b.classList.add('no'); });
+      if (picks[idx] === it.a) ok++;
     } else if (it.type === 'text') {
       tot++;
-      const el = document.getElementById('inp_'+idx);
+      const el = document.getElementById('inp_' + idx);
       const isOk = el.value.trim().toLowerCase() === it.ans.toLowerCase();
       el.style.borderColor = isOk ? '#1a7f37' : '#cf222e';
       if (isOk) ok++;
     }
-    const expEl = document.getElementById('exp_'+idx);
+    const expEl = document.getElementById('exp_' + idx);
     if (expEl) expEl.style.display = 'block';
   });
   if (tot > 0) document.getElementById('scoreRes').textContent = 'Đúng ' + ok + ' / ' + tot + ' câu!';
+
+  const today = new Date().toDateString();
+  const yest = new Date(Date.now() - 86400000).toDateString();
+  let st = JSON.parse(localStorage.getItem('ca_streak') || '{"cnt":0,"last":""}');
+  if (st.last !== today) {
+    st.cnt = (st.last === yest) ? st.cnt + 1 : 1;
+    st.last = today;
+    localStorage.setItem('ca_streak', JSON.stringify(st));
+  }
+  updStreakUI();
 };
 
-document.querySelectorAll('.tab').forEach(t => t.onclick = () => { mode = t.dataset.m; exIdx = null; render(); });
-document.getElementById('btnAdminToggle').onclick = () => { editMode = !editMode; render(); };
- const updStreakUI = () => {
+const updStreakUI = () => {
   const today = new Date().toDateString();
   const yest = new Date(Date.now() - 86400000).toDateString();
   let st = JSON.parse(localStorage.getItem('ca_streak') || '{"cnt":0,"last":""}');
@@ -389,6 +443,34 @@ document.getElementById('btnAdminToggle').onclick = () => { editMode = !editMode
   el.style.background = doneToday ? 'linear-gradient(135deg,#f59e0b,#ef4444)' : '#f3f4f6';
   el.style.borderColor = doneToday ? 'transparent' : '#d0d7de';
 };
+
+const origRender = render;
+render = () => {
+  origRender();
+  if (exIdx !== null && !editMode) {
+    const items = DB[mode][cat].at(exIdx).items;
+    items.forEach((it, idx) => {
+      if (it.type === 'text') {
+        const el = document.getElementById('inp_' + idx);
+        if (el) el.oninput = () => saveInp(idx, el.value);
+      } else if (it.type === 'essay') {
+        const ta = document.querySelector('#mainArea textarea');
+        if (ta) { ta.id = 'ess_' + idx; ta.oninput = () => saveInp(idx, ta.value); }
+      }
+    });
+    const scoreEl = document.getElementById('scoreRes');
+    if (scoreEl && !document.getElementById('btnRstEx')) {
+      const b = document.createElement('button');
+      b.id = 'btnRstEx'; b.className = 'btn btn-s'; b.style.marginLeft = '10px'; b.textContent = '↺ Làm lại bài này';
+      b.onclick = resetCurEx;
+      scoreEl.parentNode.appendChild(b);
+    }
+    restoreDraft();
+  }
+};
+
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => { mode = t.dataset.m; exIdx = null; render(); });
+document.getElementById('btnAdminToggle').onclick = () => { editMode = !editMode; render(); };
 updStreakUI();
 loadCloudDB();
 </script>
