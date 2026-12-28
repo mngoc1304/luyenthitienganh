@@ -56,7 +56,7 @@
     <button class="tab" data-m="test">📝 Practice Test (Nguyên đề)</button>
   </div>
   <div style="display:flex;align-items:center;gap:10px">
-    <div id="streakBadge" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.35);padding:7px 13px;border-radius:10px;font-weight:800;font-size:13px;color:#fff" title="Hoàn thành 1 bài tập mỗi ngày để duy trì chuỗi!">🔥 0 ngày</div>
+    <div id="streakBadge" style="background:#f3f4f6;border:1px solid #d0d7de;padding:7px 13px;border-radius:10px;font-weight:800;font-size:13px;color:#59636e">🕯️ 0 ngày</div>
     <button class="btn btn-s" id="btnAdminToggle">⚙️ Chế độ Sửa Đề</button>
   </div>
 </header>
@@ -74,23 +74,11 @@ const DEFAULT_DB = {
       )},
       {title:'Bài 2: Danh động từ (V-ing) & To-V', items: new Array(
         {type:'abcd', q:'My father enjoys _____ newspapers every morning.', opts: new Array('reading','to read','read','reads'), a:0, exp:'Enjoy + V-ing.'}
-      )},
-      {title:'Bài 3: Mệnh đề quan hệ', items: new Array(
-        {type:'abcd', q:'The boy _____ is standing near the gate is my cousin.', opts: new Array('who','which','whom','whose'), a:0, exp:'Who thay thế cho người làm chủ ngữ.'}
-      )},
-      {title:'Bài 4: Giới từ & Liên từ', items: new Array(
-        {type:'abcd', q:'He studied hard, _____ he passed the exam easily.', opts: new Array('so','because','although','but'), a:0, exp:'So (vì vậy) chỉ kết quả.'}
-      )},
-      {title:'Bài 5: Câu bị động & Câu ước', items: new Array(
-        {type:'abcd', q:'I wish I _____ taller so I could play basketball.', opts: new Array('were','am','will be','have been'), a:0, exp:'Câu ước ở hiện tại dùng were/V2.'}
       )}
     ),
     '2. Phát âm & Trọng âm': new Array(
       {title:'Bài 1: Phát âm đuôi -ed', items: new Array(
         {type:'abcd', q:'Chọn từ có đuôi -ed phát âm khác: watched | looked | stopped | played', opts: new Array('watched','looked','stopped','played'), a:3, exp:'"played" đọc là /d/, các từ còn lại đọc là /t/.'}
-      )},
-      {title:'Bài 2: Trọng âm cơ bản', items: new Array(
-        {type:'abcd', q:'Chọn từ có trọng âm khác:', opts: new Array('teacher','student','doctor','engineer'), a:3, exp:'"engineer" nhấn âm 3.'}
       )}
     ),
     '3. Tìm lỗi sai': new Array(
@@ -118,15 +106,6 @@ const DEFAULT_DB = {
       )},
       {title:'Bài 2: Từ vựng nâng cao C1/C2', items: new Array(
         {type:'abcd', q:'His argument was so _____ that even critics had to concede.', opts: new Array('cogent','specious','tenuous','desultory'), a:0, exp:'cogent (adj): chặt chẽ, thuyết phục.'}
-      )},
-      {title:'Bài 3: Thành ngữ (Idioms)', items: new Array(
-        {type:'abcd', q:'Having been caught red-handed, he had no choice but to _____ the music.', opts: new Array('face','play','hear','make'), a:0, exp:'face the music: chấp nhận chịu hậu quả.'}
-      )},
-      {title:'Bài 4: Đảo ngữ (Inversion)', items: new Array(
-        {type:'abcd', q:'Scarcely _____ the room when the phone started ringing.', opts: new Array('had she entered','she had entered','did she enter','she entered'), a:0, exp:'Scarcely + had + S + V3 + when + S + V2.'}
-      )},
-      {title:'Bài 5: Collocations nâng cao', items: new Array(
-        {type:'abcd', q:'The new policy has _____ fierce criticism from environmentalists.', opts: new Array('drawn','pulled','dragged','pushed'), a:0, exp:'draw criticism: hứng chịu sự chỉ trích.'}
       )}
     ),
     '2. Gap-filling (Điền câu)': new Array(
@@ -184,6 +163,9 @@ const DEFAULT_DB = {
 let DB = DEFAULT_DB, mode = 'chuyen', cat = '', exIdx = null, picks = {}, editMode = false;
 const ABC = new Array('A','B','C','D');
 const GH_USER = 'mngoc1304', GH_REPO = 'luyenthitienganh';
+const getKey = () => mode + '||' + cat + '||' + exIdx;
+let DRAFTS = JSON.parse(localStorage.getItem('ca_drafts') || '{}');
+const saveDraft = () => localStorage.setItem('ca_drafts', JSON.stringify(DRAFTS));
 
 const loadCloudDB = async () => {
   try {
@@ -196,12 +178,12 @@ const loadCloudDB = async () => {
 const syncToGitHub = async () => {
   let tk = localStorage.getItem('gh_token');
   if (!tk) {
-    tk = prompt('Dán mã GitHub Token (ghp_...) mới của bạn vào đây 1 lần duy nhất để lưu đề lên mạng:');
+    tk = prompt('Dán mã GitHub Token (ghp_...) của bạn vào đây 1 lần duy nhất để lưu đề lên mạng:');
     if (!tk) return;
     localStorage.setItem('gh_token', tk.trim());
   }
   const st = document.getElementById('syncStatus');
-  if (st) st.textContent = '⏳ Đang đẩy đề mới lên mạng cho cả lớp...';
+  if (st) st.textContent = '⏳ Đang đẩy đề mới lên mạng...';
   const api = 'https://' + 'https://github.com' + GH_USER + '/' + GH_REPO + '/contents/data.json';
   let sha = '';
   try {
@@ -215,7 +197,7 @@ const syncToGitHub = async () => {
     body: JSON.stringify({message:'Update exercises from web', content, sha: sha || undefined})
   });
   if (putR.ok) {
-    if (st) st.textContent = '✅ Đã lưu thành công lên mạng! (Tải lại trang sau 30s là thấy ngay)';
+    if (st) st.textContent = '✅ Đã lưu thành công lên mạng!';
   } else {
     localStorage.removeItem('gh_token');
     alert('Mã Token chưa đúng hoặc hết hạn, bạn bấm Lưu lại để nhập mã mới nhé!');
@@ -239,7 +221,6 @@ const render = () => {
     html += '<div class="admin-bar"><div><b>🛠️ Đang bật chế độ Sửa trực tiếp:</b> Chọn bài bên dưới để sửa hoặc bấm "+ Thêm Bài Mới".</div><div style="display:flex;gap:8px;align-items:center"><button class="btn btn-p" onclick="syncToGitHub()">☁️ Lưu thẳng lên Web</button><span id="syncStatus" style="font-weight:700;color:#1a7f37"></span></div></div>';
   }
 
-  // CHẾ ĐỘ 1: HIỆN DANH SÁCH THẺ BÀI 1, BÀI 2, BÀI 3... (CHƯA MỞ BÀI LÀM)
   if (exIdx === null || !exList.at(exIdx)) {
     html += '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">' +
       '<div><h3 style="margin:0">' + cat + '</h3><div style="font-size:13px;color:#656d76;margin-top:4px">Bấm chọn một bài bên dưới để bắt đầu làm bài</div></div>' +
@@ -254,8 +235,6 @@ const render = () => {
     main.innerHTML = html;
     return;
   }
-
-  // CHẾ ĐỘ 2: ĐANG MỞ BÊN TRONG MỘT BÀI CỤ THỂ
   const curEx = exList.at(exIdx);
   html += '<div style="margin-bottom:12px"><button class="btn btn-s" onclick="backToList()">⬅ Quay lại danh sách Bài 1, Bài 2...</button></div>';
 
@@ -271,9 +250,9 @@ const render = () => {
     if (it.type === 'abcd') {
       html += '<div class="opts" id="opts_' + idx + '">' + it.opts.map((o, oi) => '<button class="opt" onclick="pick(' + idx + ',' + oi + ')"><b>' + ABC.at(oi) + '.</b> ' + o + '</button>').join('') + '</div>';
     } else if (it.type === 'text') {
-      html += '<input type="text" id="inp_' + idx + '" placeholder="Nhập đáp án của bạn...">';
+      html += '<input type="text" id="inp_' + idx + '" oninput="saveInp(' + idx + ',this.value)" placeholder="Nhập đáp án của bạn...">';
     } else {
-      html += '<textarea style="height:160px" placeholder="Viết bài luận của bạn tại đây..."></textarea>';
+      html += '<textarea id="ess_' + idx + '" oninput="saveInp(' + idx + ',this.value)" style="height:160px" placeholder="Viết bài luận của bạn tại đây..."></textarea>';
     }
     if (it.exp || it.ans) html += '<div class="exp" id="exp_' + idx + '">💡 ' + (it.ans ? 'Đáp án: <b>'+it.ans+'</b> — ' : '') + (it.exp || '') + '</div>';
     html += '</div>';
@@ -298,20 +277,34 @@ const render = () => {
       '<button class="btn btn-b" onclick="pushItem()">➕ Thêm vào danh sách</button>' +
     '</div>';
   } else {
-    html += '<button class="btn btn-b" onclick="gradeAll()">✔ Chấm Điểm &amp; Xem Giải Thích</button> <span id="scoreRes" style="margin-left:12px;font-weight:800;color:#1a7f37"></span>';
+    html += '<button class="btn btn-b" onclick="gradeAll()">✔ Chấm Điểm &amp; Xem Giải Thích</button> <button class="btn btn-s" style="margin-left:8px" onclick="resetCurEx()">↺ Làm lại bài này</button> <span id="scoreRes" style="margin-left:12px;font-weight:800;color:#1a7f37"></span>';
   }
 
   html += '</div>';
   main.innerHTML = html;
-};
 
+  if (!editMode) {
+    const d = DRAFTS[getKey()];
+    if (d) {
+      curEx.items.forEach((it, idx) => {
+        if (it.type === 'abcd' && d['p_' + idx] !== undefined) {
+          picks[idx] = d['p_' + idx];
+          const box = document.getElementById('opts_' + idx);
+          if (box && box.children.item(picks[idx])) box.children.item(picks[idx]).classList.add('sel');
+        } else if (it.type === 'text' && d['t_' + idx] !== undefined) {
+          const el = document.getElementById('inp_' + idx);
+          if (el) el.value = d['t_' + idx];
+        } else if (it.type === 'essay' && d['t_' + idx] !== undefined) {
+          const el = document.getElementById('ess_' + idx);
+          if (el) el.value = d['t_' + idx];
+        }
+      });
+    }
+  }
+};
 window.setCat = c => { cat = c; exIdx = null; picks = {}; render(); };
 window.openEx = i => { exIdx = i; picks = {}; render(); };
 window.backToList = () => { exIdx = null; picks = {}; render(); };
-const getKey = () => mode + '||' + cat + '||' + exIdx;
-let DRAFTS = JSON.parse(localStorage.getItem('ca_drafts') || '{}');
-const saveDraft = () => localStorage.setItem('ca_drafts', JSON.stringify(DRAFTS));
-
 window.pick = (qi, oi) => {
   picks[qi] = oi;
   DRAFTS[getKey()] = DRAFTS[getKey()] || {};
@@ -319,45 +312,17 @@ window.pick = (qi, oi) => {
   saveDraft();
   new Array(...document.getElementById('opts_' + qi).children).forEach((b, i) => b.classList.toggle('sel', i === oi));
 };
-
 window.saveInp = (qi, val) => {
   DRAFTS[getKey()] = DRAFTS[getKey()] || {};
   DRAFTS[getKey()]['t_' + qi] = val;
   saveDraft();
 };
-
-window.resetCurEx = () => {
-  delete DRAFTS[getKey()];
-  saveDraft();
-  picks = {};
-  render();
-};
-
-const restoreDraft = () => {
-  const d = DRAFTS[getKey()];
-  if (!d) return;
-  const items = DB[mode][cat].at(exIdx).items;
-  items.forEach((it, idx) => {
-    if (it.type === 'abcd' && d['p_' + idx] !== undefined) {
-      picks[idx] = d['p_' + idx];
-      const box = document.getElementById('opts_' + idx);
-      if (box && box.children.item(picks[idx])) box.children.item(picks[idx]).classList.add('sel');
-    } else if (it.type === 'text' && d['t_' + idx] !== undefined) {
-      const el = document.getElementById('inp_' + idx);
-      if (el) el.value = d['t_' + idx];
-    } else if (it.type === 'essay' && d['t_' + idx] !== undefined) {
-      const el = document.getElementById('ess_' + idx);
-      if (el) el.value = d['t_' + idx];
-    }
-  });
-};
-
+window.resetCurEx = () => { delete DRAFTS[getKey()]; saveDraft(); picks = {}; render(); };
 window.toggleNType = () => {
   const t = document.getElementById('nType').value;
   document.getElementById('nAbcd').style.display = t === 'abcd' ? 'grid' : 'none';
   document.getElementById('nTxtBox').style.display = t === 'text' ? 'block' : 'none';
 };
-
 window.pushItem = () => {
   const type = document.getElementById('nType').value, q = document.getElementById('nQ').value.trim(), exp = document.getElementById('nExp').value.trim();
   if (!q) return alert('Nhập nội dung câu hỏi trước nhé!');
@@ -372,7 +337,6 @@ window.pushItem = () => {
   DB[mode][cat].at(exIdx).items.push(it);
   render();
 };
-
 window.delItem = i => { DB[mode][cat].at(exIdx).items.splice(i, 1); render(); };
 window.delEx = () => { if (confirm('Xóa hẳn bài này?')) { DB[mode][cat].splice(exIdx, 1); exIdx = null; render(); } };
 window.addNewEx = () => {
@@ -442,31 +406,6 @@ const updStreakUI = () => {
   el.style.color = doneToday ? '#ffffff' : '#59636e';
   el.style.background = doneToday ? 'linear-gradient(135deg,#f59e0b,#ef4444)' : '#f3f4f6';
   el.style.borderColor = doneToday ? 'transparent' : '#d0d7de';
-};
-
-const origRender = render;
-render = () => {
-  origRender();
-  if (exIdx !== null && !editMode) {
-    const items = DB[mode][cat].at(exIdx).items;
-    items.forEach((it, idx) => {
-      if (it.type === 'text') {
-        const el = document.getElementById('inp_' + idx);
-        if (el) el.oninput = () => saveInp(idx, el.value);
-      } else if (it.type === 'essay') {
-        const ta = document.querySelector('#mainArea textarea');
-        if (ta) { ta.id = 'ess_' + idx; ta.oninput = () => saveInp(idx, ta.value); }
-      }
-    });
-    const scoreEl = document.getElementById('scoreRes');
-    if (scoreEl && !document.getElementById('btnRstEx')) {
-      const b = document.createElement('button');
-      b.id = 'btnRstEx'; b.className = 'btn btn-s'; b.style.marginLeft = '10px'; b.textContent = '↺ Làm lại bài này';
-      b.onclick = resetCurEx;
-      scoreEl.parentNode.appendChild(b);
-    }
-    restoreDraft();
-  }
 };
 
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => { mode = t.dataset.m; exIdx = null; render(); });
