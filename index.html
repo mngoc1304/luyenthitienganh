@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ChuyênAnh.mini — Luyện Đề &amp; Quản Trị Trực Tiếp</title>
+<title>ChuyênAnh.mini — Luyện Đề</title>
 <style>
   *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   body{margin:0;background:#f4f6f9;color:#1f2328;display:flex;flex-direction:column;min-height:100vh}
@@ -43,7 +43,7 @@
   .btn-b{background:#0969da;color:#fff}
   .btn-r{background:#cf222e;color:#fff;padding:4px 10px;font-size:11.5px}
   .btn-s{background:#f6f8fa;border:1px solid #d0d7de;color:#1f2328}
-  .btn-sm{padding:4px 10px;font-size:11.5px}
+  .btn-sm{padding:5px 12px;font-size:12px}
   .exp{margin-top:8px;font-size:13.5px;padding:9px 12px;border-radius:8px;background:#ddf4ff;color:#0550ae;display:none}
   .admin-bar{background:#fff8c5;border:1px solid #d4a72c;padding:10px 16px;border-radius:10px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px}
   .edit-box{background:#f0f6fc;border:1.5px solid #0969da;padding:14px;border-radius:10px;display:flex;flex-direction:column;gap:8px}
@@ -71,102 +71,102 @@
 const DEFAULT_DB = {
   daitra: {
     '1. Trắc nghiệm Ngữ pháp & Từ vựng': new Array(
-      {title:'Bài 1: Thì động từ & Điều kiện', items: new Array(
+      {title:'Thì động từ & Điều kiện', items: new Array(
         {type:'abcd', tag:'Ngữ pháp', q:'She has lived in Hai Phong _____ she was ten years old.', opts: new Array('since','for','when','while'), a:0, exp:'Since + mốc thời gian / mệnh đề quá khứ đơn.'}
       )}
     ),
     '2. Phát âm & Trọng âm': new Array(
-      {title:'Bài 1: Phát âm đuôi -ed', items: new Array(
+      {title:'Phát âm đuôi -ed & -s', items: new Array(
         {type:'abcd', tag:'Phát âm', q:'Chọn từ có đuôi -ed phát âm khác: watched | looked | stopped | played', opts: new Array('watched','looked','stopped','played'), a:3, exp:'"played" đọc là /d/.'}
       )}
     ),
     '3. Tìm lỗi sai': new Array(
-      {title:'Bài 1: Lỗi sai cơ bản', items: new Array(
+      {title:'Lỗi sai về Dạng động từ & Liên từ', items: new Array(
         {type:'abcd', tag:'Tìm lỗi sai', q:'My sister used to getting up late when she was a child.', opts: new Array('used to','getting','when','was'), a:1, exp:'used to + V(nguyên thể) -> get.'}
       )}
     ),
     '4. Đọc điền từ & Đọc hiểu': new Array(
-      {title:'Bài 1: Internet & Học tập', passage:'Internet helps students search (1) _____ information quickly.', items: new Array(
+      {title:'Chủ đề Internet & Học tập', passage:'Internet helps students search (1) _____ information quickly.', items: new Array(
         {type:'abcd', tag:'Đọc điền từ', q:'Chỗ trống (1):', opts: new Array('for','at','on','with'), a:0, exp:'search for: tìm kiếm.'}
       )}
     ),
     '5. Viết lại câu cơ bản': new Array(
-      {title:'Bài 1: Tường thuật & Bị động', items: new Array(
+      {title:'Câu tường thuật & Bị động', items: new Array(
         {type:'text', tag:'Viết lại câu', q:'"I will help you," Tom said. -> Tom promised _____', ans:'to help me', exp:'Promise + to V.'}
       )}
     )
   },
   chuyen: {
     '1. Phonetics & Stress (Phát âm & Trọng âm)': new Array(
-      {title:'Bài 1: Nguyên âm, Phụ âm & Trọng âm nâng cao', items: new Array(
+      {title:'Nguyên âm, Phụ âm & Trọng âm nâng cao', items: new Array(
         {type:'abcd', tag:'Phonetics', q:'Choose the word whose underlined part differs: ch<u>a</u>os | ch<u>a</u>mber | ch<u>a</u>mpagne | ch<u>a</u>ritable', opts: new Array('chaos /eɪ/','chamber /eɪ/','champagne /eɪ/','charitable /æ/'), a:3, exp:'"charitable" phát âm là /æ/, các từ còn lại là /eɪ/.'}
       )}
     ),
     '2. Multiple Choices (Lexico-Grammar)': new Array(
-      {title:'Bài 1: Subjunctive, Idioms & Collocations', items: new Array(
+      {title:'Subjunctive, Idioms & Collocations', items: new Array(
         {type:'abcd', tag:'Grammar', q:'It is imperative that every candidate _____ the instructions carefully.', opts: new Array('read','reads','reading','will read'), a:0, exp:'Thức giả định: It is imperative that + S + V(nguyên thể).'}
       )}
     ),
     '3. Error Identification & Correction': new Array(
-      {title:'Bài 1: Tìm và sửa lỗi sai trong câu', items: new Array(
+      {title:'Tìm và sửa lỗi sai trong câu', items: new Array(
         {type:'text', tag:'Error Correction', q:'Tìm và sửa lỗi sai (gõ: từ sai -> từ đúng): Neither the manager nor his assistants was informed.', ans:'was -> were', exp:'Neither A nor B chia động từ theo chủ ngữ gần nhất (assistants).'}
       )}
     ),
     '4. Gap-filling (Sentence Insertion)': new Array(
-      {title:'Bài 1: Điền câu còn thiếu vào đoạn văn', passage:'Urbanization brings economic growth, yet it poses severe environmental challenges. (1) _____. Consequently, city planners are turning to vertical forests.\n\nA. Green spaces are disappearing to make way for concrete skyscrapers.\nB. Rural areas are experiencing a surge in agricultural exports.', items: new Array(
+      {title:'Điền câu còn thiếu vào đoạn văn', passage:'Urbanization brings economic growth, yet it poses severe environmental challenges. (1) _____. Consequently, city planners are turning to vertical forests.\n\nA. Green spaces are disappearing to make way for concrete skyscrapers.\nB. Rural areas are experiencing a surge in agricultural exports.', items: new Array(
         {type:'abcd', tag:'Gap-filling', q:'Chọn câu phù hợp điền vào vị trí (1):', opts: new Array('Câu A','Câu B','Cả hai sai','Không cần điền'), a:0, exp:'Câu A giải thích nguyên nhân ô nhiễm đô thị.'}
       )}
     ),
     '5. Guided Cloze (Đục lỗ ABCD)': new Array(
-      {title:'Bài 1: Information Overload', passage:'In an era of information overload, critical thinking has become an (1) _____ skill.', items: new Array(
+      {title:'Information Overload', passage:'In an era of information overload, critical thinking has become an (1) _____ skill.', items: new Array(
         {type:'abcd', tag:'Guided Cloze', q:'Chỗ trống (1):', opts: new Array('indispensable','incurable','inedible','inaudible'), a:0, exp:'indispensable: không thể thiếu.'}
       )}
     ),
     '6. Open Cloze (Điền từ tự do)': new Array(
-      {title:'Bài 1: Đảo ngữ, Giới từ & Từ nối', passage:'Hardly (1) _____ she arrived at the airport when she realized she had left her passport (2) _____.', items: new Array(
+      {title:'Đảo ngữ, Giới từ & Từ nối', passage:'Hardly (1) _____ she arrived at the airport when she realized she had left her passport (2) _____.', items: new Array(
         {type:'text', tag:'Open Cloze', q:'Điền 1 từ thích hợp vào chỗ trống (1):', ans:'had', exp:'Đảo ngữ Hardly had + S + V3.'},
         {type:'text', tag:'Open Cloze', q:'Điền 1 từ thích hợp vào chỗ trống (2):', ans:'behind', exp:'leave sth behind: bỏ quên.'}
       )}
     ),
     '7. Word Formation (Câu đơn)': new Array(
-      {title:'Bài 1: Biến đổi từ loại trong câu', items: new Array(
+      {title:'Biến đổi từ loại trong câu', items: new Array(
         {type:'text', tag:'Wordform Câu', q:'The government is taking strict measures to ensure the _____ of rare wildlife. (PRESERVE)', ans:'preservation', exp:'Sau mạo từ "the" cần danh từ: preservation.'}
       )}
     ),
     '8. Word Formation (Đoạn văn)': new Array(
-      {title:'Bài 1: Biến đổi từ loại trong đoạn văn', passage:'The rapid (1. DEVELOP) _____ of artificial intelligence has sparked debates worldwide.', items: new Array(
+      {title:'Biến đổi từ loại trong đoạn văn', passage:'The rapid (1. DEVELOP) _____ of artificial intelligence has sparked debates worldwide.', items: new Array(
         {type:'text', tag:'Wordform Đoạn', q:'Chỗ trống (1. DEVELOP):', ans:'development', exp:'Sau tính từ "rapid" cần danh từ: development.'}
       )}
     ),
     '9. Sentence Transformation (Viết lại câu)': new Array(
-      {title:'Bài 1: Bị động khách quan & Đảo ngữ', items: new Array(
+      {title:'Bị động khách quan & Đảo ngữ', items: new Array(
         {type:'text', tag:'Sentence Trans', q:'People think that the thief escaped through the back window. -> The thief _____', ans:'is thought to have escaped through the back window', exp:'Bị động khách quan lệch thì.'}
       )}
     ),
     '10. Key Word Transformation (Từ gợi ý)': new Array(
-      {title:'Bài 1: Viết lại câu dùng từ in hoa', items: new Array(
+      {title:'Viết lại câu dùng từ in hoa', items: new Array(
         {type:'text', tag:'Key Word Trans', q:'He was so tired that he couldn’t keep his eyes open. (SUCH) -> Such _____', ans:'was his tiredness that he couldn’t keep his eyes open', exp:'Đảo ngữ với Such.'}
       )}
     ),
     '11. Reading Comprehension & Heading Matching': new Array(
-      {title:'Bài 1: Đọc hiểu & Nối tiêu đề đoạn văn', passage:'Paragraph A: Bioluminescence is the production of light by a living organism, found predominantly in marine creatures.', items: new Array(
+      {title:'Đọc hiểu & Nối tiêu đề đoạn văn', passage:'Paragraph A: Bioluminescence is the production of light by a living organism, found predominantly in marine creatures.', items: new Array(
         {type:'abcd', tag:'Reading', q:'1. Where is bioluminescence primarily observed?', opts: new Array('In ocean creatures','In desert plants','In subterranean mammals','In high-altitude birds'), a:0, exp:'Marine = sinh vật biển.'}
       )}
     ),
     '12. Writing (Paragraph & Academic Essay)': new Array(
-      {title:'Bài 1: Luyện viết đoạn văn & Bài luận Chuyên Anh', passage:'Topic: Write an academic essay (220–260 words): "To what extent does AI enhance or diminish critical thinking?"', items: new Array(
+      {title:'Luyện viết đoạn văn & Bài luận Chuyên Anh', passage:'Topic: Write an academic essay (220–260 words): "To what extent does AI enhance or diminish critical thinking?"', items: new Array(
         {type:'essay', tag:'Essay Writing', q:'Bài viết của bạn:'}
       )}
     )
   },
   test: {
     '🌱 Practice Test — Đại Trà (Vào 10)': new Array(
-      {title:'Đề 1: Đề Thi Thử Vào Lớp 10 (Đại Trà)', items: new Array(
+      {title:'Đề Thi Thử Vào Lớp 10 (Đại Trà)', items: new Array(
         {type:'abcd', tag:'Ngữ pháp', q:'1. My brother _____ in Hai Phong since 2020.', opts: new Array('has lived','lived','lives','is living'), a:0, exp:'Since 2020 -> hiện tại hoàn thành.'}
       )}
     ),
     '🔥 Practice Test — Chuyên / HSG': new Array(
-      {title:'Đề 1: Đề Thi Thử Chuyên Anh Tổng Hợp', items: new Array(
+      {title:'Đề Thi Thử Chuyên Anh Tổng Hợp', items: new Array(
         {type:'abcd', tag:'Lexico-Grammar', q:'1. It is essential that all applications _____ submitted on time.', opts: new Array('be','are','were','will be'), a:0, exp:'Thức giả định bị động.'}
       )}
     )
@@ -293,7 +293,11 @@ const render = () => {
     } else if (it.type === 'text') {
       html += '<input type="text" id="inp_' + idx + '" oninput="saveInp(' + idx + ',this.value)" placeholder="Nhập đáp án của bạn...">';
     } else {
-      html += '<textarea id="ess_' + idx + '" oninput="saveInp(' + idx + ',this.value)" style="height:160px" placeholder="Viết bài luận tiếng Anh của bạn tại đây..."></textarea>';
+      html += '<textarea id="ess_' + idx + '" oninput="updEssay(' + idx + ',this.value)" style="height:180px;line-height:1.6" placeholder="Viết bài tiếng Anh của bạn tại đây..."></textarea>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap;gap:8px">' +
+          '<span id="wc_' + idx + '" style="font-size:13px;font-weight:700;color:#0969da">Số từ: 0 words</span>' +
+          '<button type="button" class="btn btn-p btn-sm" onclick="copyForAI(' + idx + ')">Chấm bài</button>' +
+        '</div>';
     }
     if (it.exp || it.ans) html += '<div class="exp" id="exp_' + idx + '">💡 ' + (it.ans ? 'Đáp án: <b>'+it.ans+'</b> — ' : '') + (it.exp || '') + '</div>';
     html += '</div>';
@@ -346,7 +350,7 @@ const render = () => {
           if (el) el.value = d['t_' + idx];
         } else if (it.type === 'essay' && d['t_' + idx] !== undefined) {
           const el = document.getElementById('ess_' + idx);
-          if (el) el.value = d['t_' + idx];
+          if (el) { el.value = d['t_' + idx]; updEssay(idx, el.value); }
         }
       });
     }
@@ -390,6 +394,38 @@ window.saveInp = (qi, val) => {
   DRAFTS[getKey()]['t_' + qi] = val;
   saveDraft();
 };
+window.updEssay = (qi, val) => {
+  saveInp(qi, val);
+  const wc = document.getElementById('wc_' + qi);
+  const cnt = val.trim() ? val.trim().split(/\s+/).length : 0;
+  if (wc) wc.textContent = 'Số từ: ' + cnt + ' words';
+};
+window.copyForAI = idx => {
+  const curEx = DB[mode][cat].at(exIdx);
+  const it = curEx.items.at(idx);
+  const essay = (document.getElementById('ess_' + idx)?.value || '').trim();
+  if (!essay) return alert('Bạn hãy viết bài vào khung trước khi bấm Chấm bài nhé!');
+  const wordCount = essay.split(/\s+/).length;
+  const promptText =
+    'Hãy đóng vai giám khảo chấm thi Học sinh giỏi / Chuyên Anh. Chấm bài viết dưới đây trực tiếp trên thang điểm 10 (tuyệt đối KHÔNG chấm theo band 9 IELTS, quy đổi trực tiếp mỗi tiêu chí lớn tối đa 2.5/10 điểm) dựa trên đầy đủ 12 tiêu chí nhỏ của IELTS Writing Task 2, linh hoạt điều chỉnh độ khắt khe theo độ dài và thể loại đề (Paragraph ~150 từ hoặc Essay ~250 từ):\n\n' +
+    '📌 ĐỀ BÀI:\n' + (curEx.passage || curEx.title) + '\n' + it.q + '\n\n' +
+    '✍️ BÀI LÀM CỦA TÔI (' + wordCount + ' words):\n' + essay + '\n\n' +
+    'Yêu cầu chấm chi tiết từng tiêu chí con trên thang /10:\n' +
+    '1. Task Response (2.5đ): Trả lời đủ các vế của đề bài; Lập trường (Position) rõ ràng xuyên suốt; Phát triển & mở rộng luận điểm (Ideas & Supporting details) sâu sắc, không lan man.\n' +
+    '2. Coherence & Cohesion (2.5đ): Bố cục & chia đoạn hợp lý (Paragraphing); Tính mạch lạc, trôi chảy của mạch ý (Progression); Sử dụng từ nối (Cohesive devices) & phép quy chiếu (Referencing) tự nhiên, không lạm dụng.\n' +
+    '3. Lexical Resource (2.5đ): Độ đa dạng & chính xác của từ vựng (Range & Precision); Khả năng dùng Collocations, Idioms & từ vựng học thuật C1/C2; Chính tả & biến đổi loại từ (Spelling & Word formation).\n' +
+    '4. Grammatical Range & Accuracy (2.5đ): Đa dạng cấu trúc câu phức, đảo ngữ, phân từ, thức giả định (Sentence structures); Độ chính xác ngữ pháp & thì động từ (Grammar accuracy); Dấu câu (Punctuation).\n\n' +
+    'Đầu ra bắt buộc phải trình bày theo 3 phần rõ ràng:\n' +
+    '1. BẢNG ĐIỂM CHI TIẾT: Chấm điểm từng tiêu chí con, điểm 4 tiêu chí lớn (/2.5đ mỗi tiêu chí) và chốt TỔNG ĐIỂM (/10đ, làm tròn 0.25).\n' +
+    '2. SOI LỖI & NÂNG CẤP TỪ VỰNG PHÂN LOẠI THEO MÀU SẮC (🟥 ĐỎ & 🟨 VÀNG):\n' +
+    '   - 🟥 [ĐÁNH ĐỎ — LỖI NẶNG BẮT BUỘC PHẢI SỬA]: Các lỗi sai ngữ pháp nghiêm trọng (chia thì, cấu trúc câu, hòa hợp chủ vị), dùng từ sai nghĩa hoàn toàn hoặc sai collocation gây hiểu nhầm. Với mỗi lỗi 🟥, trích nguyên câu, giải thích lỗi và viết lại câu sửa chuẩn xác.\n' +
+    '   - 🟨 [TÔ VÀNG — LỖI NHỎ HOẶC CẦN NÂNG CẤP ACADEMIC]: Các lỗi nhỏ không ảnh hưởng nhiều đến ý nghĩa (mạo từ, giới từ nhỏ, dấu câu) VÀ các từ/cụm từ tuy đã dùng đúng nhưng còn đơn giản (band B1/B2), cần thay bằng từ vựng học thuật, collocation hoặc cấu trúc C1/C2 đắt giá hơn trong đúng ngữ cảnh đó. Với mỗi mục 🟨, chỉ rõ từ/cụm từ gốc và gợi ý chính xác từ/cụm từ nào nên dùng thay thế để bài viết sắc sảo hơn.\n' +
+    '3. BÀI VIẾT HOÀN CHỈNH ĐÃ ĐƯỢC HIỆU ĐÍNH: Viết lại trọn vẹn bài làm sau khi đã sửa hết lỗi 🟥 Đỏ và nâng cấp các điểm 🟨 Vàng lên văn phong Chuyên Anh C1/C2.';
+  navigator.clipboard.writeText(promptText).then(() => {
+    alert('✅ Đã copy Đề bài + Bài viết (' + wordCount + ' words) + Lệnh chấm phân loại 🟥 Đỏ / 🟨 Vàng trên thang /10!');
+  });
+};
+
 window.resetCurEx = () => { delete DRAFTS[getKey()]; saveDraft(); picks = {}; render(); };
 window.toggleNType = () => {
   const base = document.getElementById('nSubType').value.split('||').at(0);
@@ -458,7 +494,22 @@ window.gradeAll = () => {
     const expEl = document.getElementById('exp_' + idx);
     if (expEl) expEl.style.display = 'block';
   });
-  if (tot > 0) document.getElementById('scoreRes').textContent = 'Đúng ' + ok + ' / ' + tot + ' câu!';
+  if (tot > 0) {
+    const ratio = ok / tot;
+    let msg = '';
+    if (ratio === 1) {
+      msg = '🎉 Xuất sắc! Chúc mừng bạn đúng ' + ok + '/' + tot + ' câu!';
+    } else if (ratio >= 0.7) {
+      msg = '👏 Giỏi lắm! Chúc mừng bạn đúng ' + ok + '/' + tot + ' câu!';
+    } else if (ratio >= 0.4) {
+      msg = '😅 Tạm ổn: đúng ' + ok + '/' + tot + ' câu — Cố gắng thêm chút nữa nhé!';
+    } else {
+      msg = '😢 Buồn quá, mới đúng ' + ok + '/' + tot + ' câu thôi... Xem kỹ giải thích nha!';
+    }
+    const resEl = document.getElementById('scoreRes');
+    resEl.textContent = msg;
+    resEl.style.color = ratio >= 0.7 ? '#1a7f37' : '#cf222e';
+  }
 
   const today = new Date().toDateString();
   const yest = new Date(Date.now() - 86400000).toDateString();
