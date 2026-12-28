@@ -6,41 +6,42 @@
 <title>ChuyênAnh.mini — Hệ Thống Luyện Đề Đại Trà, Chuyên & HSG</title>
 <style>
   *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  body{margin:0;background:#0b0e14;color:#e6edf3;display:flex;flex-direction:column;min-height:100vh}
-  header{background:#131720;border-bottom:1px solid #262c3a;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-  .logo{font-weight:800;font-size:18px;color:#58a6ff;letter-spacing:-0.5px}
-  .logo span{color:#ff7b72}
-  .lvl-bar{display:flex;gap:6px;background:#0b0e14;padding:4px;border-radius:10px;border:1px solid #262c3a}
-  .lvl-btn{padding:6px 14px;border:none;border-radius:7px;font-weight:700;font-size:12px;cursor:pointer;background:transparent;color:#8b949e;transition:.2s}
-  .lvl-btn.act[data-l="daitra"]{background:#238636;color:#fff}
-  .lvl-btn.act[data-l="chuyen"]{background:#1f6feb;color:#fff}
-  .lvl-btn.act[data-l="hsg"]{background:#da3633;color:#fff}
+  body{margin:0;background:#f4f6f9;color:#1f2328;display:flex;flex-direction:column;min-height:100vh}
+  header{background:#ffffff;border-bottom:1px solid #d0d7de;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+  .logo{font-weight:800;font-size:18px;color:#0969da;letter-spacing:-0.5px}
+  .logo span{color:#cf222e}
+  .lvl-bar{display:flex;gap:6px;background:#f4f6f9;padding:4px;border-radius:10px;border:1px solid #d0d7de}
+  .lvl-btn{padding:6px 14px;border:none;border-radius:7px;font-weight:700;font-size:12px;cursor:pointer;background:transparent;color:#59636e;transition:.2s}
+  .lvl-btn.act[data-l="daitra"]{background:#1a7f37;color:#fff}
+  .lvl-btn.act[data-l="chuyen"]{background:#0969da;color:#fff}
+  .lvl-btn.act[data-l="hsg"]{background:#cf222e;color:#fff}
   .layout{display:grid;grid-template-columns:250px 1fr;flex:1;max-width:1200px;width:100%;margin:0 auto}
-  aside{background:#11151d;border-right:1px solid #262c3a;padding:16px;display:flex;flex-direction:column;gap:6px}
-  .nav-title{font-size:11px;font-weight:700;color:#8b949e;text-transform:uppercase;margin:8px 0 4px 8px}
-  .nav-item{padding:10px 12px;border-radius:8px;border:none;background:transparent;color:#c9d1d9;text-align:left;font-size:13px;font-weight:500;cursor:pointer;transition:.15s;display:flex;justify-content:space-between;align-items:center}
-  .nav-item:hover{background:#1c212b}
-  .nav-item.act{background:rgba(88,166,255,0.15);color:#58a6ff;font-weight:700}
+  aside{background:#ffffff;border-right:1px solid #d0d7de;padding:16px;display:flex;flex-direction:column;gap:6px}
+  .nav-title{font-size:11px;font-weight:700;color:#656d76;text-transform:uppercase;margin:8px 0 4px 8px}
+  .nav-item{padding:10px 12px;border-radius:8px;border:none;background:transparent;color:#1f2328;text-align:left;font-size:13px;font-weight:500;cursor:pointer;transition:.15s;display:flex;justify-content:space-between;align-items:center}
+  .nav-item:hover{background:#f3f4f6}
+  .nav-item.act{background:#ddf4ff;color:#0969da;font-weight:700}
   main{padding:24px;overflow-y:auto}
-  .card{background:#131720;border:1px solid #262c3a;border-radius:14px;padding:22px;margin-bottom:18px}
+  .card{background:#ffffff;border:1px solid #d0d7de;border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:0 2px 8px rgba(0,0,0,0.03)}
   .tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;margin-bottom:10px}
-  .passage{background:#0b0e14;border:1px solid #262c3a;padding:16px;border-radius:10px;line-height:1.75;font-size:14.5px;margin-bottom:16px;color:#d0d7de}
-  .q-block{margin-bottom:18px;padding-bottom:16px;border-bottom:1px dashed #262c3a}
-  .q-text{font-size:15px;font-weight:600;margin-bottom:10px;line-height:1.5}
+  .passage{background:#f6f8fa;border:1px solid #d0d7de;padding:16px;border-radius:10px;line-height:1.75;font-size:14.5px;margin-bottom:16px;color:#1f2328}
+  .q-block{margin-bottom:18px;padding-bottom:16px;border-bottom:1px dashed #d0d7de}
+  .q-text{font-size:15px;font-weight:600;margin-bottom:10px;line-height:1.5;color:#1f2328}
   .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .opt{padding:10px 14px;background:#1c212b;border:1px solid #30363d;border-radius:8px;color:#e6edf3;text-align:left;cursor:pointer;font-size:13.5px}
-  .opt:hover{border-color:#58a6ff}
-  .opt.sel{border-color:#58a6ff;background:rgba(88,166,255,0.15)}
-  .opt.ok{border-color:#3fb950;background:rgba(35,134,54,0.28)}
-  .opt.no{border-color:#f85149;background:rgba(248,81,73,0.25)}
-  input[type=text],textarea,select{background:#0b0e14;border:1.5px solid #30363d;color:#fff;padding:9px 12px;border-radius:8px;font-size:14px;outline:none}
-  input[type=text]:focus,textarea:focus{border-color:#58a6ff}
-  .inline-inp{width:140px;padding:3px 8px;margin:0 4px;text-align:center;font-weight:600;color:#58a6ff}
+  .opt{padding:10px 14px;background:#f6f8fa;border:1px solid #d0d7de;border-radius:8px;color:#1f2328;text-align:left;cursor:pointer;font-size:13.5px}
+  .opt:hover{border-color:#0969da;background:#f0f6fc}
+  .opt.sel{border-color:#0969da;background:#ddf4ff;color:#0969da;font-weight:600}
+  .opt.ok{border-color:#1a7f37;background:#dafbe1;color:#116329;font-weight:600}
+  .opt.no{border-color:#cf222e;background:#ffebe9;color:#a40e26}
+  input[type=text],textarea,select{background:#ffffff;border:1.5px solid #d0d7de;color:#1f2328;padding:9px 12px;border-radius:8px;font-size:14px;outline:none}
+  input[type=text]:focus,textarea:focus{border-color:#0969da}
+  .inline-inp{width:140px;padding:3px 8px;margin:0 4px;text-align:center;font-weight:600;color:#0969da}
   .btn{padding:10px 18px;border:none;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer}
-  .btn-p{background:#238636;color:#fff}
-  .btn-b{background:#1f6feb;color:#fff}
-  .btn-s{background:#21262d;color:#c9d1d9;border:1px solid #30363d}
-  .exp{margin-top:8px;font-size:13px;padding:8px 12px;border-radius:6px;background:rgba(88,166,255,0.08);color:#8b949e;display:none}
+  .btn-p{background:#1a7f37;color:#fff}
+  .btn-b{background:#0969da;color:#fff}
+  .btn-s{background:#f6f8fa;color:#1f2328;border:1px solid #d0d7de}
+  .btn-s:hover{background:#ebedf0}
+  .exp{margin-top:8px;font-size:13px;padding:10px 12px;border-radius:8px;background:#ddf4ff;color:#0550ae;display:none}
   @media(max-width:768px){.layout{grid-template-columns:1fr}.opts{grid-template-columns:1fr}}
 </style>
 </head>
