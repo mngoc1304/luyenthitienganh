@@ -376,6 +376,20 @@ window.gradeAll = () => {
 
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => { mode = t.dataset.m; exIdx = null; render(); });
 document.getElementById('btnAdminToggle').onclick = () => { editMode = !editMode; render(); };
+ const updStreakUI = () => {
+  const today = new Date().toDateString();
+  const yest = new Date(Date.now() - 86400000).toDateString();
+  let st = JSON.parse(localStorage.getItem('ca_streak') || '{"cnt":0,"last":""}');
+  if (st.last !== today && st.last !== yest) st.cnt = 0;
+  const el = document.getElementById('streakBadge');
+  if (!el) return;
+  const doneToday = st.last === today;
+  el.textContent = (doneToday ? '🔥 ' : '🕯️ ') + st.cnt + ' ngày';
+  el.style.color = doneToday ? '#ffffff' : '#59636e';
+  el.style.background = doneToday ? 'linear-gradient(135deg,#f59e0b,#ef4444)' : '#f3f4f6';
+  el.style.borderColor = doneToday ? 'transparent' : '#d0d7de';
+};
+updStreakUI();
 loadCloudDB();
 </script>
 </body>
