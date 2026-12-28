@@ -108,17 +108,17 @@ const DEFAULT_DB = {
       )}
     ),
     '3. Error Identification & Correction': new Array(
-      {title:'Bài 1: Tìm và sửa lỗi sai trong câu / đoạn', items: new Array(
-        {type:'text', tag:'Error Correction', q:'Tìm và sửa lỗi sai (gõ dạng: từ sai -> từ đúng): Neither the manager nor his assistants was informed about the sudden change.', ans:'was -> were', exp:'Cấu trúc Neither A nor B chia động từ theo chủ ngữ gần nhất (assistants -> số nhiều).'}
+      {title:'Bài 1: Tìm và sửa lỗi sai trong câu', items: new Array(
+        {type:'text', tag:'Error Correction', q:'Tìm và sửa lỗi sai (gõ: từ sai -> từ đúng): Neither the manager nor his assistants was informed.', ans:'was -> were', exp:'Neither A nor B chia động từ theo chủ ngữ gần nhất (assistants).'}
       )}
     ),
     '4. Gap-filling (Sentence Insertion)': new Array(
-      {title:'Bài 1: Điền câu còn thiếu vào đoạn văn', passage:'Urbanization brings rapid economic growth, yet it poses severe environmental challenges. [1] _____. Consequently, city planners are turning to vertical forests to combat pollution.\n\nA. Green spaces are rapidly disappearing to make way for concrete skyscrapers.\nB. Rural areas are experiencing a surge in agricultural exports.\nC. Public transport has completely solved traffic congestion.', items: new Array(
-        {type:'abcd', tag:'Gap-filling', q:'Chọn câu phù hợp điền vào vị trí [1]:', opts: new Array('Câu A','Câu B','Câu C','Không câu nào đúng'), a:0, exp:'Câu A giải thích trực tiếp nguyên nhân dẫn đến giải pháp "vertical forests".'}
+      {title:'Bài 1: Điền câu còn thiếu vào đoạn văn', passage:'Urbanization brings economic growth, yet it poses severe environmental challenges. (1) _____. Consequently, city planners are turning to vertical forests.\n\nA. Green spaces are disappearing to make way for concrete skyscrapers.\nB. Rural areas are experiencing a surge in agricultural exports.', items: new Array(
+        {type:'abcd', tag:'Gap-filling', q:'Chọn câu phù hợp điền vào vị trí (1):', opts: new Array('Câu A','Câu B','Cả hai sai','Không cần điền'), a:0, exp:'Câu A giải thích nguyên nhân ô nhiễm đô thị.'}
       )}
     ),
     '5. Guided Cloze (Đục lỗ ABCD)': new Array(
-      {title:'Bài 1: Information Overload', passage:'In an era of information overload, critical thinking has become an (1) _____ skill. Students must learn to (2) _____ between credible sources and fabricated news.', items: new Array(
+      {title:'Bài 1: Information Overload', passage:'In an era of information overload, critical thinking has become an (1) _____ skill. Students must learn to (2) _____ between credible sources and fake news.', items: new Array(
         {type:'abcd', tag:'Guided Cloze', q:'Chỗ trống (1):', opts: new Array('indispensable','incurable','inedible','inaudible'), a:0, exp:'indispensable: không thể thiếu.'},
         {type:'abcd', tag:'Guided Cloze', q:'Chỗ trống (2):', opts: new Array('discriminate','eliminate','nominate','illuminate'), a:0, exp:'discriminate between: phân biệt rạch ròi.'}
       )}
@@ -138,7 +138,7 @@ const DEFAULT_DB = {
     '8. Word Formation (Đoạn văn)': new Array(
       {title:'Bài 1: Biến đổi từ loại trong đoạn văn', passage:'The rapid (1. DEVELOP) _____ of artificial intelligence has sparked (2. NUMBER) _____ debates among educators worldwide.', items: new Array(
         {type:'text', tag:'Wordform Đoạn', q:'Chỗ trống (1. DEVELOP):', ans:'development', exp:'Sau tính từ "rapid" cần danh từ: development.'},
-        {type:'text', tag:'Wordform Đoạn', q:'Chỗ trống (2. NUMBER):', ans:'innumerable', exp:'Tính từ mang nghĩa vô số: innumerable (hoặc numerous).'}
+        {type:'text', tag:'Wordform Đoạn', q:'Chỗ trống (2. NUMBER):', ans:'innumerable', exp:'Tính từ mang nghĩa vô số: innumerable.'}
       )}
     ),
     '9. Sentence Transformation (Viết lại câu)': new Array(
@@ -149,14 +149,14 @@ const DEFAULT_DB = {
     ),
     '10. Key Word Transformation (Từ gợi ý)': new Array(
       {title:'Bài 1: Viết lại câu dùng từ in hoa', items: new Array(
-        {type:'text', tag:'Key Word Trans', q:'He was so tired that he couldn’t keep his eyes open. (SUCH) -> Such _____', ans:'was his tiredness that he couldn’t keep his eyes open', exp:'Đảo ngữ với Such: Such + be + N + that...'},
+        {type:'text', tag:'Key Word Trans', q:'He was so tired that he couldn’t keep his eyes open. (SUCH) -> Such _____', ans:'was his tiredness that he couldn’t keep his eyes open', exp:'Đảo ngữ với Such.'},
         {type:'text', tag:'Key Word Trans', q:'You must accept the fact that she has left you. (TERMS) -> You must _____', ans:'come to terms with the fact that she has left you', exp:'Idiom: come to terms with sth.'}
       )}
     ),
     '11. Reading Comprehension & Heading Matching': new Array(
       {title:'Bài 1: Đọc hiểu & Nối tiêu đề đoạn văn', passage:'Paragraph A: Bioluminescence is the production of light by a living organism, found predominantly in marine creatures for camouflage and attracting prey.', items: new Array(
         {type:'abcd', tag:'Reading', q:'1. Where is bioluminescence primarily observed?', opts: new Array('In ocean creatures','In desert plants','In subterranean mammals','In high-altitude birds'), a:0, exp:'Marine = sinh vật biển.'},
-        {type:'abcd', tag:'Heading Matching', q:'2. Choose the best heading for Paragraph A:', opts: new Array('Nature’s Living Lanterns','The Decline of Marine Ecosystems','Deep-Sea Mining Risks','Artificial Light Pollution'), a:0, exp:'Đoạn văn giới thiệu hiện tượng sinh vật biển tự phát sáng.'}
+        {type:'abcd', tag:'Heading Matching', q:'2. Choose the best heading for Paragraph A:', opts: new Array('Nature’s Living Lanterns','The Decline of Marine Ecosystems','Deep-Sea Mining Risks','Artificial Light Pollution'), a:0, exp:'Đoạn văn giới thiệu sinh vật tự phát sáng.'}
       )}
     ),
     '12. Writing (Paragraph & Academic Essay)': new Array(
@@ -179,6 +179,7 @@ const DEFAULT_DB = {
       )}
     )
   }
+};
 let DB = DEFAULT_DB, mode = 'chuyen', cat = '', exIdx = null, picks = {}, editMode = false;
 const ABC = new Array('A','B','C','D');
 const GH_USER = 'mngoc1304', GH_REPO = 'luyenthitienganh';
@@ -203,7 +204,7 @@ const syncToGitHub = async () => {
   }
   const st = document.getElementById('syncStatus');
   if (st) st.textContent = '⏳ Đang đẩy đề mới lên mạng...';
-  const api = 'https://github.com' + GH_USER + '/' + GH_REPO + '/contents/data.json';
+  const api = 'https://' + 'api.' + 'github.' + 'com/repos/' + GH_USER + '/' + GH_REPO + '/contents/data.json';
   let sha = '';
   try {
     const getR = await fetch(api, {headers:{Authorization:'token '+tk}});
@@ -283,24 +284,18 @@ const render = () => {
     html += '<div style="background:#f6f8fa;border:1.5px dashed #0969da;padding:16px;border-radius:12px;margin-top:16px">' +
       '<b style="color:#0969da;display:block;margin-bottom:10px">+ Thêm câu hỏi mới (Chọn đủ 12 dạng Chuyên Anh):</b>' +
       '<select id="nSubType" onchange="toggleNType()" style="margin-bottom:8px">' +
-        '<optgroup label="--- NHÓM TRẮC NGHIỆM (A-B-C-D) ---">' +
-          '<option value="abcd||Phonetics & Stress">1. Phonetics & Stress (Phát âm / Trọng âm)</option>' +
-          '<option value="abcd||Lexico-Grammar" selected>2. Multiple Choices (Ngữ pháp / Collocations / Idioms)</option>' +
-          '<option value="abcd||Gap-filling">3. Gap-filling (Điền câu vào đoạn văn)</option>' +
-          '<option value="abcd||Guided Cloze">4. Guided Cloze (Đục lỗ ABCD)</option>' +
-          '<option value="abcd||Reading Comprehension">5. Reading Comprehension / Heading Matching</option>' +
-        '</optgroup>' +
-        '<optgroup label="--- NHÓM TỰ LUẬN ĐIỀN ĐÁP ÁN ---">' +
-          '<option value="text||Error Correction">6. Error Identification & Correction (Sửa lỗi sai)</option>' +
-          '<option value="text||Open Cloze">7. Open Cloze (Điền 1 từ tự do)</option>' +
-          '<option value="text||Wordform (Câu)">8. Word Formation — Câu đơn</option>' +
-          '<option value="text||Wordform (Đoạn)">9. Word Formation — Đoạn văn</option>' +
-          '<option value="text||Sentence Transformation">10. Sentence Transformation (Viết lại câu)</option>' +
-          '<option value="text||Key Word Transformation">11. Key Word Transformation (Viết lại câu từ gợi ý)</option>' +
-        '</optgroup>' +
-        '<optgroup label="--- NHÓM VIẾT LUẬN ---">' +
-          '<option value="essay||Writing (Paragraph / Essay)">12. Writing (Paragraph / Academic Essay)</option>' +
-        '</optgroup>' +
+        '<option value="abcd||Phonetics & Stress">1. Phonetics & Stress (Phát âm / Trọng âm)</option>' +
+        '<option value="abcd||Lexico-Grammar" selected>2. Multiple Choices (Ngữ pháp / Collocations / Idioms)</option>' +
+        '<option value="abcd||Gap-filling">3. Gap-filling (Điền câu vào đoạn văn)</option>' +
+        '<option value="abcd||Guided Cloze">4. Guided Cloze (Đục lỗ ABCD)</option>' +
+        '<option value="abcd||Reading Comprehension">5. Reading Comprehension / Heading Matching</option>' +
+        '<option value="text||Error Correction">6. Error Identification & Correction (Sửa lỗi sai)</option>' +
+        '<option value="text||Open Cloze">7. Open Cloze (Điền 1 từ tự do)</option>' +
+        '<option value="text||Wordform (Câu)">8. Word Formation — Câu đơn</option>' +
+        '<option value="text||Wordform (Đoạn)">9. Word Formation — Đoạn văn</option>' +
+        '<option value="text||Sentence Transformation">10. Sentence Transformation (Viết lại câu)</option>' +
+        '<option value="text||Key Word Transformation">11. Key Word Transformation (Viết lại câu từ gợi ý)</option>' +
+        '<option value="essay||Writing (Paragraph / Essay)">12. Writing (Paragraph / Academic Essay)</option>' +
       '</select>' +
       '<input type="text" id="nQ" placeholder="Nhập nội dung câu hỏi..." style="margin-bottom:8px">' +
       '<div id="nAbcd" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px">' +
