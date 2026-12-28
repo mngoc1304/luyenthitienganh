@@ -15,7 +15,7 @@
   .tab.act[data-m="daitra"]{background:#1a7f37;color:#fff}
   .tab.act[data-m="chuyen"]{background:#0969da;color:#fff}
   .tab.act[data-m="test"]{background:#bf3989;color:#fff}
-  .layout{display:grid;grid-template-columns:250px 1fr;flex:1;max-width:1200px;width:100%;margin:0 auto}
+  .layout{display:grid;grid-template-columns:255px 1fr;flex:1;max-width:1200px;width:100%;margin:0 auto}
   aside{background:#fff;border-right:1px solid #d0d7de;padding:14px;display:flex;flex-direction:column;gap:5px}
   .nav-btn{padding:10px 12px;border-radius:8px;border:none;background:transparent;color:#1f2328;text-align:left;font-size:13.5px;font-weight:500;cursor:pointer}
   .nav-btn:hover{background:#f3f4f6}
@@ -152,10 +152,31 @@ const DEFAULT_DB = {
     )
   },
   test: {
-    '🔥 Practice Test — Chuyên Anh': new Array(
-      {title:'Practice Test 1: Đề Thi Thử Tổng Hợp', passage:'PART II: Learning a musical instrument (2) _____ a profound impact on brain plasticity.', items: new Array(
+    '🌱 Practice Test — Đại Trà (Vào 10)': new Array(
+      {title:'Đề 1: Đề Thi Thử Vào Lớp 10 (Đại Trà)', passage:'PART II (Open Cloze): We can protect the environment (3) _____ turning off unused lights and using public buses instead (4) _____ private motorbikes.', items: new Array(
+        {type:'abcd', q:'1. My brother _____ in Hai Phong since 2020.', opts: new Array('has lived','lived','lives','is living'), a:0, exp:'Dấu hiệu "since 2020" -> thì hiện tại hoàn thành.'},
+        {type:'abcd', q:'2. Remember to _____ your shoes before entering a Japanese house.', opts: new Array('take off','put on','turn on','look for'), a:0, exp:'take off: cởi (giày, mũ, áo).'},
+        {type:'text', q:'3. Điền từ chỗ trống (3):', ans:'by', exp:'by + V-ing: bằng cách.'},
+        {type:'text', q:'4. Điền từ chỗ trống (4):', ans:'of', exp:'instead of: thay vì.'},
+        {type:'text', q:'5. Wordform: Ha Long Bay is a famous tourist _____. (ATTRACT)', ans:'attraction', exp:'tourist attraction: điểm thu hút khách du lịch.'},
+        {type:'text', q:'6. Viết lại câu: They clean the classroom every day. -> The classroom _____', ans:'is cleaned every day', exp:'Bị động hiện tại đơn.'}
+      )},
+      {title:'Đề 2: Đề Luyện Tập Tổng Hợp Đại Trà', items: new Array(
+        {type:'abcd', q:'1. If it _____ sunny tomorrow, we will go to Do Son beach.', opts: new Array('is','was','will be','has been'), a:0, exp:'Câu điều kiện loại 1.'}
+      )}
+    ),
+    '🔥 Practice Test — Chuyên / HSG': new Array(
+      {title:'Đề 1: Đề Thi Thử Chuyên Anh Tổng Hợp', passage:'PART II (Open Cloze): Learning a musical instrument (3) _____ a profound impact on brain plasticity. Not (4) _____ does it enhance memory, but it also sharpens problem-solving skills.', items: new Array(
         {type:'abcd', q:'1. It is essential that all applications _____ submitted on time.', opts: new Array('be','are','were','will be'), a:0, exp:'Thức giả định bị động.'},
-        {type:'text', q:'2. Điền từ chỗ trống (2):', ans:'has', exp:'have an impact on.'}
+        {type:'abcd', q:'2. She decided to _____ her pride and apologize.', opts: new Array('swallow','eat','bite','chew'), a:0, exp:'swallow one\'s pride: dẹp bỏ tự ái.'},
+        {type:'text', q:'3. Điền từ chỗ trống (3):', ans:'has', exp:'have an impact on.'},
+        {type:'text', q:'4. Điền từ chỗ trống (4):', ans:'only', exp:'Not only ... but also ...'},
+        {type:'text', q:'5. Wordform: The scientist’s _____ discovery won a prize. (BREAK)', ans:'groundbreaking', exp:'groundbreaking: đột phá.'},
+        {type:'text', q:'6. Viết lại câu: We only realized it when the news broke. -> Only when _____', ans:'the news broke did we realize it', exp:'Đảo ngữ Only when.'},
+        {type:'essay', q:'7. Writing: Write a paragraph (150 words) on why self-discipline is important.'}
+      )},
+      {title:'Đề 2: Đề Thi Học Sinh Giỏi Tiếng Anh', items: new Array(
+        {type:'abcd', q:'1. Were it not _____ your timely assistance, we would have failed.', opts: new Array('for','to','with','by'), a:0, exp:'Đảo ngữ điều kiện loại 2: Were it not for + N.'}
       )}
     )
   }
@@ -184,7 +205,8 @@ const syncToGitHub = async () => {
   }
   const st = document.getElementById('syncStatus');
   if (st) st.textContent = '⏳ Đang đẩy đề mới lên mạng...';
-  const api = 'https://' + 'https://github.com' + GH_USER + '/' + GH_REPO + '/contents/data.json';
+  const host = ['api', 'github', 'com'].join('.');
+  const api = 'https://' + host + '/repos/' + GH_USER + '/' + GH_REPO + '/contents/data.json';
   let sha = '';
   try {
     const getR = await fetch(api, {headers:{Authorization:'token '+tk}});
@@ -212,35 +234,36 @@ const render = () => {
   const cats = Object.keys(DB[mode]);
   if (!cats.includes(cat)) { cat = cats.at(0); exIdx = null; }
   sb.innerHTML = cats.map(c => '<button class="nav-btn ' + (c===cat?'act':'') + '" onclick="setCat(\'' + c.replace(/'/g,"\\'") + '\')">' + c + '</button>').join('') +
-    (editMode ? '<button class="btn btn-s" style="margin-top:8px" onclick="addCat()">+ Thêm dạng bài mới</button>' : '');
+    (editMode ? '<button class="btn btn-s" style="margin-top:8px" onclick="addCat()">+ Thêm mục mới</button>' : '');
 
   const exList = DB[mode][cat];
+  const labelPrefix = mode === 'test' ? 'Đề ' : 'Bài ';
   let html = '';
 
   if (editMode) {
-    html += '<div class="admin-bar"><div><b>🛠️ Đang bật chế độ Sửa trực tiếp:</b> Chọn bài bên dưới để sửa hoặc bấm "+ Thêm Bài Mới".</div><div style="display:flex;gap:8px;align-items:center"><button class="btn btn-p" onclick="syncToGitHub()">☁️ Lưu thẳng lên Web</button><span id="syncStatus" style="font-weight:700;color:#1a7f37"></span></div></div>';
+    html += '<div class="admin-bar"><div><b>🛠️ Đang bật chế độ Sửa trực tiếp:</b> Chọn bài/đề bên dưới để sửa hoặc thêm mới.</div><div style="display:flex;gap:8px;align-items:center"><button class="btn btn-p" onclick="syncToGitHub()">☁️ Lưu thẳng lên Web</button><span id="syncStatus" style="font-weight:700;color:#1a7f37"></span></div></div>';
   }
 
   if (exIdx === null || !exList.at(exIdx)) {
     html += '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">' +
-      '<div><h3 style="margin:0">' + cat + '</h3><div style="font-size:13px;color:#656d76;margin-top:4px">Bấm chọn một bài bên dưới để bắt đầu làm bài</div></div>' +
-      (editMode ? '<button class="btn btn-b" onclick="addNewEx()">+ Thêm Bài ' + (exList.length+1) + '</button>' : '') + '</div>' +
+      '<div><h3 style="margin:0">' + cat + '</h3><div style="font-size:13px;color:#656d76;margin-top:4px">Bấm chọn một mục bên dưới để bắt đầu làm bài</div></div>' +
+      (editMode ? '<button class="btn btn-b" onclick="addNewEx()">+ Thêm ' + labelPrefix + (exList.length+1) + '</button>' : '') + '</div>' +
       '<div class="ex-grid">' + exList.map((e, i) =>
         '<div class="ex-card" onclick="openEx(' + i + ')">' +
-          '<span class="ex-num">Bài ' + (i+1) + '</span>' +
+          '<span class="ex-num">' + labelPrefix + (i+1) + '</span>' +
           '<div class="ex-name">' + e.title + '</div>' +
-          '<div class="ex-meta">📝 ' + e.items.length + ' câu hỏi • Bấm để làm bài ➔</div>' +
+          '<div class="ex-meta">📝 ' + e.items.length + ' câu hỏi • Bấm để làm ➔</div>' +
         '</div>'
       ).join('') + '</div></div>';
     main.innerHTML = html;
     return;
   }
   const curEx = exList.at(exIdx);
-  html += '<div style="margin-bottom:12px"><button class="btn btn-s" onclick="backToList()">⬅ Quay lại danh sách Bài 1, Bài 2...</button></div>';
+  html += '<div style="margin-bottom:12px"><button class="btn btn-s" onclick="backToList()">⬅ Quay lại danh sách ' + labelPrefix + '1, ' + labelPrefix + '2...</button></div>';
 
   html += '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">' +
     '<h3 style="margin:0">' + curEx.title + '</h3>' +
-    (editMode ? '<div style="display:flex;gap:6px"><button class="btn btn-s" onclick="editTitle()">✏️ Đổi tên / Sửa đoạn văn</button><button class="btn btn-r" onclick="delEx()">🗑 Xóa bài này</button></div>' : '') + '</div>';
+    (editMode ? '<div style="display:flex;gap:6px"><button class="btn btn-s" onclick="editTitle()">✏️ Đổi tên / Sửa đoạn văn</button><button class="btn btn-r" onclick="delEx()">🗑 Xóa mục này</button></div>' : '') + '</div>';
 
   if (curEx.passage) html += '<div class="passage">' + curEx.passage.replace(/\n/g,'<br>') + '</div>';
 
@@ -260,7 +283,7 @@ const render = () => {
 
   if (editMode) {
     html += '<div style="background:#f6f8fa;border:1.5px dashed #0969da;padding:16px;border-radius:12px;margin-top:16px">' +
-      '<b style="color:#0969da;display:block;margin-bottom:10px">+ Thêm câu hỏi mới vào bài này:</b>' +
+      '<b style="color:#0969da;display:block;margin-bottom:10px">+ Thêm câu hỏi mới vào mục này:</b>' +
       '<select id="nType" onchange="toggleNType()" style="margin-bottom:8px">' +
         '<option value="abcd">Trắc nghiệm A-B-C-D</option>' +
         '<option value="text">Tự luận (Điền từ / Wordform / Viết lại câu)</option>' +
@@ -338,9 +361,10 @@ window.pushItem = () => {
   render();
 };
 window.delItem = i => { DB[mode][cat].at(exIdx).items.splice(i, 1); render(); };
-window.delEx = () => { if (confirm('Xóa hẳn bài này?')) { DB[mode][cat].splice(exIdx, 1); exIdx = null; render(); } };
+window.delEx = () => { if (confirm('Xóa hẳn mục này?')) { DB[mode][cat].splice(exIdx, 1); exIdx = null; render(); } };
 window.addNewEx = () => {
-  const t = prompt('Nhập tên bài mới:', 'Bài ' + (DB[mode][cat].length + 1));
+  const pfx = mode === 'test' ? 'Đề ' : 'Bài ';
+  const t = prompt('Nhập tên mới:', pfx + (DB[mode][cat].length + 1));
   if (!t) return;
   const p = prompt('Nhập đoạn văn đọc hiểu / đề bài chung (bỏ trống nếu không có):', '');
   DB[mode][cat].push({ title: t, passage: p || '', items: new Array() });
@@ -349,14 +373,14 @@ window.addNewEx = () => {
 };
 window.editTitle = () => {
   const cur = DB[mode][cat].at(exIdx);
-  const t = prompt('Sửa tên bài:', cur.title);
+  const t = prompt('Sửa tên:', cur.title);
   if (t !== null) cur.title = t;
   const p = prompt('Sửa đoạn văn / gợi ý chung:', cur.passage || '');
   if (p !== null) cur.passage = p;
   render();
 };
 window.addCat = () => {
-  const c = prompt('Nhập tên dạng bài / đề thi mới:');
+  const c = prompt('Nhập tên dạng bài / danh mục mới:');
   if (!c) return;
   DB[mode][c] = new Array({ title: 'Bài 1', passage: '', items: new Array() });
   cat = c; exIdx = null; render();
