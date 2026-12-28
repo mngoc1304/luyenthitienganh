@@ -61,95 +61,95 @@
 <script>
 const DEFAULT_DB = {
   daitra: {
-    '1. Trắc nghiệm Ngữ pháp & Từ vựng': [
-      {title:'Bài 1: Thì động từ & Điều kiện', items:[
-        {type:'abcd', q:'She has lived in Hai Phong _____ she was ten years old.', opts:['since','for','when','while'], a:0, exp:'Since + mốc thời gian / mệnh đề quá khứ đơn.'},
-        {type:'abcd', q:'If it _____ tomorrow, we will cancel our trip.', opts:['rains','rained','will rain','has rained'], a:0, exp:'Câu điều kiện loại 1.'}
-      ]}
-    ],
-    '2. Phát âm & Trọng âm': [
-      {title:'Bài 1: Phát âm đuôi -ed', items:[
-        {type:'abcd', q:'Chọn từ có đuôi -ed phát âm khác: watched | looked | stopped | played', opts:['watched','looked','stopped','played'], a:3, exp:'"played" đọc là /d/, các từ còn lại đọc là /t/.'}
-      ]}
-    ],
-    '3. Tìm lỗi sai': [
-      {title:'Bài 1: Lỗi sai cơ bản', items:[
-        {type:'abcd', q:'My sister used to getting up late when she was a child.', opts:['used to','getting','when','was'], a:1, exp:'used to + V(nguyên thể) -> sửa thành "get".'}
-      ]}
-    ],
-    '4. Đọc điền từ & Đọc hiểu': [
-      {title:'Bài 1: Internet & Học tập', passage:'Internet helps students search (1) _____ information quickly. However, spending too much time online can (2) _____ harm to their eyesight.', items:[
-        {type:'abcd', q:'Chỗ trống (1):', opts:['for','at','on','with'], a:0, exp:'search for: tìm kiếm.'},
-        {type:'abcd', q:'Chỗ trống (2):', opts:['do','make','take','get'], a:0, exp:'do harm to: gây hại.'}
-      ]}
-    ],
-    '5. Viết lại câu cơ bản': [
-      {title:'Bài 1: Tường thuật & Bị động', items:[
+    '1. Trắc nghiệm Ngữ pháp & Từ vựng': new Array(
+      {title:'Bài 1: Thì động từ & Điều kiện', items: new Array(
+        {type:'abcd', q:'She has lived in Hai Phong _____ she was ten years old.', opts: new Array('since','for','when','while'), a:0, exp:'Since + mốc thời gian / mệnh đề quá khứ đơn.'},
+        {type:'abcd', q:'If it _____ tomorrow, we will cancel our trip.', opts: new Array('rains','rained','will rain','has rained'), a:0, exp:'Câu điều kiện loại 1.'}
+      )}
+    ),
+    '2. Phát âm & Trọng âm': new Array(
+      {title:'Bài 1: Phát âm đuôi -ed', items: new Array(
+        {type:'abcd', q:'Chọn từ có đuôi -ed phát âm khác: watched | looked | stopped | played', opts: new Array('watched','looked','stopped','played'), a:3, exp:'"played" đọc là /d/, các từ còn lại đọc là /t/.'}
+      )}
+    ),
+    '3. Tìm lỗi sai': new Array(
+      {title:'Bài 1: Lỗi sai cơ bản', items: new Array(
+        {type:'abcd', q:'My sister used to getting up late when she was a child.', opts: new Array('used to','getting','when','was'), a:1, exp:'used to + V(nguyên thể) -> sửa thành "get".'}
+      )}
+    ),
+    '4. Đọc điền từ & Đọc hiểu': new Array(
+      {title:'Bài 1: Internet & Học tập', passage:'Internet helps students search (1) _____ information quickly. However, spending too much time online can (2) _____ harm to their eyesight.', items: new Array(
+        {type:'abcd', q:'Chỗ trống (1):', opts: new Array('for','at','on','with'), a:0, exp:'search for: tìm kiếm.'},
+        {type:'abcd', q:'Chỗ trống (2):', opts: new Array('do','make','take','get'), a:0, exp:'do harm to: gây hại.'}
+      )}
+    ),
+    '5. Viết lại câu cơ bản': new Array(
+      {title:'Bài 1: Tường thuật & Bị động', items: new Array(
         {type:'text', q:'"I will help you," Tom said to me. -> Tom promised _____', ans:'to help me', exp:'Promise + to V.'}
-      ]}
-    ]
+      )}
+    )
   },
   chuyen: {
-    '1. Multiple Choices (ABCD)': [
-      {title:'Bài 1: Subjunctive & Phrasal Verbs', items:[
-        {type:'abcd', q:'It is imperative that every student _____ the school regulations.', opts:['obey','obeys','obeyed','will obey'], a:0, exp:'Thức giả định: It is imperative that + S + V(nguyên thể).'},
-        {type:'abcd', q:'The manager tends to _____ down on employees without a degree.', opts:['look','put','turn','cut'], a:0, exp:'look down on sb: coi thường ai.'}
-      ]}
-    ],
-    '2. Gap-filling (Điền câu)': [
-      {title:'Bài 1: Đô thị hóa & Môi trường', passage:'Urbanization brings economic growth, yet it poses environmental challenges. (1) _____. Consequently, planners turn to vertical forests.\n\nA. Green spaces are disappearing to make way for skyscrapers\nB. Rural areas are seeing agricultural growth', items:[
-        {type:'abcd', q:'Chọn câu điền vào chỗ trống (1):', opts:['Câu A','Câu B','Cả hai sai','Không cần điền'], a:0, exp:'Câu A giải thích nguyên nhân ô nhiễm đô thị.'}
-      ]}
-    ],
-    '3. Guided Cloze (Đục lỗ ABCD)': [
-      {title:'Bài 1: Information Overload', passage:'Critical thinking has become an (1) _____ skill. Students must learn to (2) _____ between credible sources and fake news.', items:[
-        {type:'abcd', q:'Chỗ trống (1):', opts:['indispensable','incurable','inedible','inaudible'], a:0, exp:'indispensable: không thể thiếu.'},
-        {type:'abcd', q:'Chỗ trống (2):', opts:['discriminate','eliminate','nominate','illuminate'], a:0, exp:'discriminate between: phân biệt.'}
-      ]}
-    ],
-    '4. Open Cloze (Điền từ tự do)': [
-      {title:'Bài 1: Đảo ngữ & Giới từ', passage:'Hardly (1) _____ she arrived at the airport when she realized she had left her passport (2) _____.', items:[
+    '1. Multiple Choices (ABCD)': new Array(
+      {title:'Bài 1: Subjunctive & Phrasal Verbs', items: new Array(
+        {type:'abcd', q:'It is imperative that every student _____ the school regulations.', opts: new Array('obey','obeys','obeyed','will obey'), a:0, exp:'Thức giả định: It is imperative that + S + V(nguyên thể).'},
+        {type:'abcd', q:'The manager tends to _____ down on employees without a degree.', opts: new Array('look','put','turn','cut'), a:0, exp:'look down on sb: coi thường ai.'}
+      )}
+    ),
+    '2. Gap-filling (Điền câu)': new Array(
+      {title:'Bài 1: Đô thị hóa & Môi trường', passage:'Urbanization brings economic growth, yet it poses environmental challenges. (1) _____. Consequently, planners turn to vertical forests.\n\nA. Green spaces are disappearing to make way for skyscrapers\nB. Rural areas are seeing agricultural growth', items: new Array(
+        {type:'abcd', q:'Chọn câu điền vào chỗ trống (1):', opts: new Array('Câu A','Câu B','Cả hai sai','Không cần điền'), a:0, exp:'Câu A giải thích nguyên nhân ô nhiễm đô thị.'}
+      )}
+    ),
+    '3. Guided Cloze (Đục lỗ ABCD)': new Array(
+      {title:'Bài 1: Information Overload', passage:'Critical thinking has become an (1) _____ skill. Students must learn to (2) _____ between credible sources and fake news.', items: new Array(
+        {type:'abcd', q:'Chỗ trống (1):', opts: new Array('indispensable','incurable','inedible','inaudible'), a:0, exp:'indispensable: không thể thiếu.'},
+        {type:'abcd', q:'Chỗ trống (2):', opts: new Array('discriminate','eliminate','nominate','illuminate'), a:0, exp:'discriminate between: phân biệt.'}
+      )}
+    ),
+    '4. Open Cloze (Điền từ tự do)': new Array(
+      {title:'Bài 1: Đảo ngữ & Giới từ', passage:'Hardly (1) _____ she arrived at the airport when she realized she had left her passport (2) _____.', items: new Array(
         {type:'text', q:'Điền từ vào chỗ trống (1):', ans:'had', exp:'Đảo ngữ Hardly had + S + V3.'},
         {type:'text', q:'Điền từ vào chỗ trống (2):', ans:'behind', exp:'leave sth behind: bỏ quên.'}
-      ]}
-    ],
-    '5. Wordform (Biến đổi từ)': [
-      {title:'Bài 1: Danh từ & Tính từ', items:[
+      )}
+    ),
+    '5. Wordform (Biến đổi từ)': new Array(
+      {title:'Bài 1: Danh từ & Tính từ', items: new Array(
         {type:'text', q:'The government ensures the _____ of rare wildlife. (PRESERVE)', ans:'preservation', exp:'Sau "the" cần danh từ: preservation.'}
-      ]}
-    ],
-    '6. Sentence Transformation': [
-      {title:'Bài 1: Bị động khách quan', items:[
+      )}
+    ),
+    '6. Sentence Transformation': new Array(
+      {title:'Bài 1: Bị động khách quan', items: new Array(
         {type:'text', q:'People think the thief escaped through the window. -> The thief _____', ans:'is thought to have escaped through the window', exp:'S + is thought + to have + V3/ed.'}
-      ]}
-    ],
-    '7. Key Word Transformation': [
-      {title:'Bài 1: Đảo ngữ & Idioms', items:[
+      )}
+    ),
+    '7. Key Word Transformation': new Array(
+      {title:'Bài 1: Đảo ngữ & Idioms', items: new Array(
         {type:'text', q:'He was so tired that he couldn’t keep his eyes open. (SUCH) -> Such _____', ans:'was his tiredness that he couldn’t keep his eyes open', exp:'Such + be + N + that...'}
-      ]}
-    ],
-    '8. Multiple-choice Cloze (Đọc)': [
-      {title:'Bài 1: Bioluminescence', passage:'Bioluminescence is the production of light by a living organism, found predominantly in marine creatures.', items:[
-        {type:'abcd', q:'Where is bioluminescence primarily observed?', opts:['In ocean creatures','In desert plants','In mammals','In birds'], a:0, exp:'Marine = sinh vật biển.'}
-      ]}
-    ],
-    '9. Writing (Essay / Paragraph)': [
-      {title:'Bài 1: AI & Critical Thinking', passage:'Topic: Write an essay (220–260 words): "To what extent does AI enhance or diminish critical thinking among students?"', items:[
+      )}
+    ),
+    '8. Multiple-choice Cloze (Đọc)': new Array(
+      {title:'Bài 1: Bioluminescence', passage:'Bioluminescence is the production of light by a living organism, found predominantly in marine creatures.', items: new Array(
+        {type:'abcd', q:'Where is bioluminescence primarily observed?', opts: new Array('In ocean creatures','In desert plants','In mammals','In birds'), a:0, exp:'Marine = sinh vật biển.'}
+      )}
+    ),
+    '9. Writing (Essay / Paragraph)': new Array(
+      {title:'Bài 1: AI & Critical Thinking', passage:'Topic: Write an essay (220–260 words): "To what extent does AI enhance or diminish critical thinking among students?"', items: new Array(
         {type:'essay', q:'Bài viết của bạn:'}
-      ]}
-    ]
+      )}
+    )
   },
   test: {
-    '🔥 Practice Test 1 — Chuyên Anh': [
-      {title:'Đề Thi Thử Chuyên Anh Tổng Hợp', passage:'PART II: Learning a musical instrument (2) _____ a profound impact on brain plasticity.', items:[
-        {type:'abcd', q:'1. It is essential that all applications _____ submitted on time.', opts:['be','are','were','will be'], a:0, exp:'Thức giả định bị động.'},
+    '🔥 Practice Test 1 — Chuyên Anh': new Array(
+      {title:'Đề Thi Thử Chuyên Anh Tổng Hợp', passage:'PART II: Learning a musical instrument (2) _____ a profound impact on brain plasticity.', items: new Array(
+        {type:'abcd', q:'1. It is essential that all applications _____ submitted on time.', opts: new Array('be','are','were','will be'), a:0, exp:'Thức giả định bị động.'},
         {type:'text', q:'2. Điền từ chỗ trống (2):', ans:'has', exp:'have an impact on.'}
-      ]}
-    ]
+      )}
+    )
   }
 };
 let DB = DEFAULT_DB, mode = 'chuyen', cat = '', exIdx = 0, picks = {}, editMode = false;
-const ABC = ['A','B','C','D'];
+const ABC = new Array('A','B','C','D');
 const GH_USER = 'mngoc1304', GH_REPO = 'luyenthitienganh';
 
 const loadCloudDB = async () => {
@@ -169,7 +169,7 @@ const syncToGitHub = async () => {
   }
   const st = document.getElementById('syncStatus');
   if (st) st.textContent = '⏳ Đang đẩy đề mới lên mạng cho cả lớp...';
-  const api = `https://github.com{GH_USER}/${GH_REPO}/contents/data.json`;
+  const api = 'https://' + 'https://github.com' + GH_USER + '/' + GH_REPO + '/contents/data.json';
   let sha = '';
   try {
     const getR = await fetch(api, {headers:{Authorization:'token '+tk}});
@@ -195,73 +195,69 @@ const render = () => {
   const sb = document.getElementById('sidebar'), main = document.getElementById('mainArea');
 
   const cats = Object.keys(DB[mode]);
-  if (!cats.includes(cat)) { cat = cats[0]; exIdx = 0; }
-  sb.innerHTML = cats.map(c => `<button class="nav-btn ${c===cat?'act':''}" onclick="setCat('${c.replace(/'/g,"\\'")}')">${c}</button>`).join('') +
-    (editMode ? `<button class="btn btn-s" style="margin-top:8px" onclick="addCat()">+ Thêm dạng bài mới</button>` : '');
+  if (!cats.includes(cat)) { cat = cats.at(0); exIdx = 0; }
+  sb.innerHTML = cats.map(c => '<button class="nav-btn ' + (c===cat?'act':'') + '" onclick="setCat(\'' + c.replace(/'/g,"\\'") + '\')">' + c + '</button>').join('') +
+    (editMode ? '<button class="btn btn-s" style="margin-top:8px" onclick="addCat()">+ Thêm dạng bài mới</button>' : '');
 
   const exList = DB[mode][cat];
-  if (!exList[exIdx]) exIdx = 0;
-  const curEx = exList[exIdx];
+  if (!exList.at(exIdx)) exIdx = 0;
+  const curEx = exList.at(exIdx);
 
   let html = '';
   if (editMode) {
-    html += `<div class="admin-bar"><div><b>🛠️ Đang bật chế độ Sửa trực tiếp:</b> Bạn có thể thêm Bài mới, thêm câu hỏi hoặc xóa câu bên dưới.</div>
-      <div style="display:flex;gap:8px;align-items:center"><button class="btn btn-p" onclick="syncToGitHub()">☁️ Lưu thẳng lên Web</button><span id="syncStatus" style="font-weight:700;color:#1a7f37"></span></div></div>`;
+    html += '<div class="admin-bar"><div><b>🛠️ Đang bật chế độ Sửa trực tiếp:</b> Bạn có thể thêm Bài mới, thêm câu hỏi hoặc xóa câu bên dưới.</div><div style="display:flex;gap:8px;align-items:center"><button class="btn btn-p" onclick="syncToGitHub()">☁️ Lưu thẳng lên Web</button><span id="syncStatus" style="font-weight:700;color:#1a7f37"></span></div></div>';
   }
 
-  html += `<div class="ex-bar">` + exList.map((e, i) => `<button class="ex-btn ${i===exIdx?'act':''}" onclick="setEx(${i})">Bài ${i+1}</button>`).join('') +
-    (editMode ? `<button class="btn btn-b" onclick="addNewEx()">+ Thêm Bài ${exList.length+1}</button>` : '') + `</div>`;
+  html += '<div class="ex-bar">' + exList.map((e, i) => '<button class="ex-btn ' + (i===exIdx?'act':'') + '" onclick="setEx(' + i + ')">Bài ' + (i+1) + '</button>').join('') +
+    (editMode ? '<button class="btn btn-b" onclick="addNewEx()">+ Thêm Bài ' + (exList.length+1) + '</button>' : '') + '</div>';
 
-  html += `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-    <h3 style="margin:0">${curEx.title}</h3>
-    ${editMode ? `<button class="btn btn-s" onclick="editTitle()">✏️ Đổi tên bài / Sửa đoạn văn</button>` : ''}
-  </div>`;
+  html += '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="margin:0">' + curEx.title + '</h3>' +
+    (editMode ? '<button class="btn btn-s" onclick="editTitle()">✏️ Đổi tên bài / Sửa đoạn văn</button>' : '') + '</div>';
 
-  if (curEx.passage) html += `<div class="passage">${curEx.passage.replace(/\n/g,'<br>')}</div>`;
+  if (curEx.passage) html += '<div class="passage">' + curEx.passage.replace(/\n/g,'<br>') + '</div>';
 
   curEx.items.forEach((it, idx) => {
-    html += `<div class="q-block"><div style="display:flex;justify-content:space-between;gap:10px"><div class="q-text">${it.q}</div>
-      ${editMode ? `<button class="btn btn-r" onclick="delItem(${idx})">Xóa câu</button>` : ''}</div>`;
+    html += '<div class="q-block"><div style="display:flex;justify-content:space-between;gap:10px"><div class="q-text">' + it.q + '</div>' +
+      (editMode ? '<button class="btn btn-r" onclick="delItem(' + idx + ')">Xóa câu</button>' : '') + '</div>';
     if (it.type === 'abcd') {
-      html += `<div class="opts" id="opts_${idx}">` + it.opts.map((o, oi) => `<button class="opt" onclick="pick(${idx},${oi})"><b>${ABC[oi]}.</b> ${o}</button>`).join('') + `</div>`;
+      html += '<div class="opts" id="opts_' + idx + '">' + it.opts.map((o, oi) => '<button class="opt" onclick="pick(' + idx + ',' + oi + ')"><b>' + ABC.at(oi) + '.</b> ' + o + '</button>').join('') + '</div>';
     } else if (it.type === 'text') {
-      html += `<input type="text" id="inp_${idx}" placeholder="Nhập đáp án của bạn...">`;
+      html += '<input type="text" id="inp_' + idx + '" placeholder="Nhập đáp án của bạn...">';
     } else {
-      html += `<textarea style="height:160px" placeholder="Viết bài luận của bạn tại đây..."></textarea>`;
+      html += '<textarea style="height:160px" placeholder="Viết bài luận của bạn tại đây..."></textarea>';
     }
-    if (it.exp || it.ans) html += `<div class="exp" id="exp_${idx}">💡 ${it.ans ? 'Đáp án: <b>'+it.ans+'</b> — ' : ''}${it.exp || ''}</div>`;
-    html += `</div>`;
+    if (it.exp || it.ans) html += '<div class="exp" id="exp_' + idx + '">💡 ' + (it.ans ? 'Đáp án: <b>'+it.ans+'</b> — ' : '') + (it.exp || '') + '</div>';
+    html += '</div>';
   });
-
   if (editMode) {
-    html += `<div style="background:#f6f8fa;border:1.5px dashed #0969da;padding:16px;border-radius:12px;margin-top:16px">
-      <b style="color:#0969da;display:block;margin-bottom:10px">+ Thêm câu hỏi mới vào bài này:</b>
-      <select id="nType" onchange="toggleNType()" style="margin-bottom:8px">
-        <option value="abcd">Trắc nghiệm A-B-C-D</option>
-        <option value="text">Tự luận (Điền từ / Wordform / Viết lại câu)</option>
-        <option value="essay">Khung viết luận (Writing)</option>
-      </select>
-      <input type="text" id="nQ" placeholder="Nhập nội dung câu hỏi..." style="margin-bottom:8px">
-      <div id="nAbcd" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px">
-        <input type="text" id="no0" placeholder="Đáp án A"><input type="text" id="no1" placeholder="Đáp án B">
-        <input type="text" id="no2" placeholder="Đáp án C"><input type="text" id="no3" placeholder="Đáp án D">
-        <select id="nAnsIdx" style="grid-column:span 2"><option value="0">Đáp án đúng: A</option><option value="1">Đáp án đúng: B</option><option value="2">Đáp án đúng: C</option><option value="3">Đáp án đúng: D</option></select>
-      </div>
-      <div id="nTxtBox" style="display:none;margin-bottom:8px"><input type="text" id="nAnsTxt" placeholder="Nhập đáp án tự luận chuẩn xác..."></div>
-      <input type="text" id="nExp" placeholder="Giải thích ngữ pháp / từ vựng (tùy chọn)..." style="margin-bottom:10px">
-      <button class="btn btn-b" onclick="pushItem()">➕ Thêm vào danh sách</button>
-    </div>`;
+    html += '<div style="background:#f6f8fa;border:1.5px dashed #0969da;padding:16px;border-radius:12px;margin-top:16px">' +
+      '<b style="color:#0969da;display:block;margin-bottom:10px">+ Thêm câu hỏi mới vào bài này:</b>' +
+      '<select id="nType" onchange="toggleNType()" style="margin-bottom:8px">' +
+        '<option value="abcd">Trắc nghiệm A-B-C-D</option>' +
+        '<option value="text">Tự luận (Điền từ / Wordform / Viết lại câu)</option>' +
+        '<option value="essay">Khung viết luận (Writing)</option>' +
+      '</select>' +
+      '<input type="text" id="nQ" placeholder="Nhập nội dung câu hỏi..." style="margin-bottom:8px">' +
+      '<div id="nAbcd" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px">' +
+        '<input type="text" id="no0" placeholder="Đáp án A"><input type="text" id="no1" placeholder="Đáp án B">' +
+        '<input type="text" id="no2" placeholder="Đáp án C"><input type="text" id="no3" placeholder="Đáp án D">' +
+        '<select id="nAnsIdx" style="grid-column:span 2"><option value="0">Đáp án đúng: A</option><option value="1">Đáp án đúng: B</option><option value="2">Đáp án đúng: C</option><option value="3">Đáp án đúng: D</option></select>' +
+      '</div>' +
+      '<div id="nTxtBox" style="display:none;margin-bottom:8px"><input type="text" id="nAnsTxt" placeholder="Nhập đáp án tự luận chuẩn xác..."></div>' +
+      '<input type="text" id="nExp" placeholder="Giải thích ngữ pháp / từ vựng (tùy chọn)..." style="margin-bottom:10px">' +
+      '<button class="btn btn-b" onclick="pushItem()">➕ Thêm vào danh sách</button>' +
+    '</div>';
   } else {
-    html += `<button class="btn btn-b" onclick="gradeAll()">✔ Chấm Điểm &amp; Xem Giải Thích</button> <span id="scoreRes" style="margin-left:12px;font-weight:800;color:#1a7f37"></span>`;
+    html += '<button class="btn btn-b" onclick="gradeAll()">✔ Chấm Điểm &amp; Xem Giải Thích</button> <span id="scoreRes" style="margin-left:12px;font-weight:800;color:#1a7f37"></span>';
   }
 
-  html += `</div>`;
+  html += '</div>';
   main.innerHTML = html;
 };
 
 window.setCat = c => { cat = c; exIdx = 0; picks = {}; render(); };
 window.setEx = i => { exIdx = i; picks = {}; render(); };
-window.pick = (qi, oi) => { picks[qi] = oi; [...document.getElementById('opts_'+qi).children].forEach((b,i)=>b.classList.toggle('sel',i===oi)); };
+window.pick = (qi, oi) => { picks[qi] = oi; new Array(...document.getElementById('opts_'+qi).children).forEach((b,i)=>b.classList.toggle('sel',i===oi)); };
 window.toggleNType = () => {
   const t = document.getElementById('nType').value;
   document.getElementById('nAbcd').style.display = t==='abcd'?'grid':'none';
@@ -272,26 +268,26 @@ window.pushItem = () => {
   if (!q) return alert('Nhập nội dung câu hỏi trước nhé!');
   let it = {type, q, exp};
   if (type === 'abcd') {
-    it.opts = [document.getElementById('no0').value||'A', document.getElementById('no1').value||'B', document.getElementById('no2').value||'C', document.getElementById('no3').value||'D'];
+    it.opts = new Array(document.getElementById('no0').value||'A', document.getElementById('no1').value||'B', document.getElementById('no2').value||'C', document.getElementById('no3').value||'D');
     it.a = +document.getElementById('nAnsIdx').value;
   } else if (type === 'text') {
     it.ans = document.getElementById('nAnsTxt').value.trim();
     if (!it.ans) return alert('Nhập đáp án tự luận chuẩn xác nhé!');
   }
-  DB[mode][cat][exIdx].items.push(it);
+  DB[mode][cat].at(exIdx).items.push(it);
   render();
 };
-window.delItem = i => { DB[mode][cat][exIdx].items.splice(i, 1); render(); };
+window.delItem = i => { DB[mode][cat].at(exIdx).items.splice(i, 1); render(); };
 window.addNewEx = () => {
   const t = prompt('Nhập tên bài mới (VD: Bài 2: Từ vựng nâng cao):', 'Bài ' + (DB[mode][cat].length + 1));
   if (!t) return;
   const p = prompt('Nhập đoạn văn đọc hiểu / đề bài chung (bỏ trống nếu không có):', '');
-  DB[mode][cat].push({title:t, passage:p||'', items:[]});
+  DB[mode][cat].push({title:t, passage:p||'', items: new Array()});
   exIdx = DB[mode][cat].length - 1;
   render();
 };
 window.editTitle = () => {
-  const cur = DB[mode][cat][exIdx];
+  const cur = DB[mode][cat].at(exIdx);
   const t = prompt('Sửa tên bài:', cur.title);
   if (t !== null) cur.title = t;
   const p = prompt('Sửa đoạn văn / gợi ý chung:', cur.passage || '');
@@ -301,16 +297,16 @@ window.editTitle = () => {
 window.addCat = () => {
   const c = prompt('Nhập tên dạng bài / đề thi mới (VD: Practice Test 2):');
   if (!c) return;
-  DB[mode][c] = [{title:'Bài 1', passage:'', items:[]}];
+  DB[mode][c] = new Array({title:'Bài 1', passage:'', items: new Array()});
   cat = c; exIdx = 0; render();
 };
 window.gradeAll = () => {
-  const items = DB[mode][cat][exIdx].items;
+  const items = DB[mode][cat].at(exIdx).items;
   let ok = 0, tot = 0;
   items.forEach((it, idx) => {
     if (it.type === 'abcd') {
       tot++;
-      const btns = [...document.getElementById('opts_'+idx).children];
+      const btns = new Array(...document.getElementById('opts_'+idx).children);
       btns.forEach((b,i)=>{ b.classList.remove('sel'); if(i===it.a)b.classList.add('ok'); else if(picks[idx]===i)b.classList.add('no'); });
       if (picks[idx]===it.a) ok++;
     } else if (it.type === 'text') {
@@ -323,7 +319,7 @@ window.gradeAll = () => {
     const expEl = document.getElementById('exp_'+idx);
     if (expEl) expEl.style.display = 'block';
   });
-  if (tot > 0) document.getElementById('scoreRes').textContent = `Đúng ${ok} / ${tot} câu!`;
+  if (tot > 0) document.getElementById('scoreRes').textContent = 'Đúng ' + ok + ' / ' + tot + ' câu!';
 };
 
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => { mode = t.dataset.m; render(); });
