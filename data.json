@@ -99,35 +99,23 @@
   "chuyen": {
     "1. Phonetics & Stress (Phát âm & Trọng âm)": [
       {
-        "title": "Bài 1: Nguyên âm, Phụ âm & Trọng âm nâng cao",
+        "title": "Bài 1",
         "items": [
           {
             "type": "abcd",
-            "tag": "Phonetics",
-            "q": "Choose the word whose underlined part differs: ch<u>a</u>os | ch<u>a</u>mber | ch<u>a</u>mpagne | ch<u>a</u>ritable",
+            "tag": "Phonetics & Stress",
+            "q": "Choose the word whose underlined part is pronounced differently:",
+            "exp": "• \"handkerchief\" /ˈhæŋkətʃɪf/ có âm \"d\" câm; các từ còn lại chữ \"d\" đều phát âm là /d/.",
             "opts": [
-              "chaos /eɪ/",
-              "chamber /eɪ/",
-              "champagne /eɪ/",
-              "charitable /æ/"
+              "han<u>d</u>bag",
+              "han<u>d</u>kerchief",
+              "han<u>d</u>icraft",
+              "han<u>d</u>craft"
             ],
-            "a": 3,
-            "exp": "\"charitable\" phát âm là /æ/, các từ còn lại là /eɪ/."
-          },
-          {
-            "type": "abcd",
-            "tag": "Word Stress",
-            "q": "Choose the word with a different stress pattern:",
-            "opts": [
-              "archipelago",
-              "conscientious",
-              "idiosyncrasy",
-              "magnanimous"
-            ],
-            "a": 3,
-            "exp": "\"magnanimous\" nhấn âm 2, các từ còn lại nhấn âm 3 hoặc 4."
+            "a": 1
           }
-        ]
+        ],
+        "passage": ""
       }
     ],
     "2. Multiple Choices (Lexico-Grammar)": [
