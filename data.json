@@ -1,0 +1,448 @@
+{
+  "daitra": {
+    "1. Trắc nghiệm Ngữ pháp & Từ vựng": [
+      {
+        "title": "Bài 1: Thì động từ & Điều kiện",
+        "items": [
+          {
+            "type": "abcd",
+            "tag": "Ngữ pháp",
+            "q": "She has lived in Hai Phong _____ she was ten years old.",
+            "opts": [
+              "since",
+              "for",
+              "when",
+              "while"
+            ],
+            "a": 0,
+            "exp": "Since + mốc thời gian / mệnh đề quá khứ đơn."
+          }
+        ]
+      }
+    ],
+    "2. Phát âm & Trọng âm": [
+      {
+        "title": "Bài 1: Phát âm đuôi -ed",
+        "items": [
+          {
+            "type": "abcd",
+            "tag": "Phát âm",
+            "q": "Chọn từ có đuôi -ed phát âm khác: watched | looked | stopped | played",
+            "opts": [
+              "watched",
+              "looked",
+              "stopped",
+              "played"
+            ],
+            "a": 3,
+            "exp": "\"played\" đọc là /d/."
+          }
+        ]
+      }
+    ],
+    "3. Tìm lỗi sai": [
+      {
+        "title": "Bài 1: Lỗi sai cơ bản",
+        "items": [
+          {
+            "type": "abcd",
+            "tag": "Tìm lỗi sai",
+            "q": "My sister used to getting up late when she was a child.",
+            "opts": [
+              "used to",
+              "getting",
+              "when",
+              "was"
+            ],
+            "a": 1,
+            "exp": "used to + V(nguyên thể) -> get."
+          }
+        ]
+      }
+    ],
+    "4. Đọc điền từ & Đọc hiểu": [
+      {
+        "title": "Bài 1: Internet & Học tập",
+        "passage": "Internet helps students search (1) _____ information quickly.",
+        "items": [
+          {
+            "type": "abcd",
+            "tag": "Đọc điền từ",
+            "q": "Chỗ trống (1):",
+            "opts": [
+              "for",
+              "at",
+              "on",
+              "with"
+            ],
+            "a": 0,
+            "exp": "search for: tìm kiếm."
+          }
+        ]
+      }
+    ],
+    "5. Viết lại câu cơ bản": [
+      {
+        "title": "Bài 1: Tường thuật & Bị động",
+        "items": [
+          {
+            "type": "text",
+            "tag": "Viết lại câu",
+            "q": "\"I will help you,\" Tom said. -> Tom promised _____",
+            "ans": "to help me",
+            "exp": "Promise + to V."
+          }
+        ]
+      }
+    ]
+  },
+  "chuyen": {
+    "1. Phonetics & Stress (Phát âm & Trọng âm)": [
+      {
+        "title": "Bài 1: Nguyên âm, Phụ âm & Trọng âm nâng cao",
+        "items": [
+          {
+            "type": "abcd",
+            "tag": "Phonetics",
+            "q": "Choose the word whose underlined part differs: ch<u>a</u>os | ch<u>a</u>mber | ch<u>a</u>mpagne | ch<u>a</u>ritable",
+            "opts": [
+              "chaos /eɪ/",
+              "chamber /eɪ/",
+              "champagne /eɪ/",
+              "charitable /æ/"
+            ],
+            "a": 3,
+            "exp": "\"charitable\" phát âm là /æ/, các từ còn lại là /eɪ/."
+          },
+          {
+            "type": "abcd",
+            "tag": "Word Stress",
+            "q": "Choose the word with a different stress pattern:",
+            "opts": [
+              "archipelago",
+              "conscientious",
+              "idiosyncrasy",
+              "magnanimous"
+            ],
+            "a": 3,
+            "exp": "\"magnanimous\" nhấn âm 2, các từ còn lại nhấn âm 3 hoặc 4."
+          }
+        ]
+      }
+    ],
+    "2. Multiple Choices (Lexico-Grammar)": [
+      {
+        "title": "Bài 1: Subjunctive, Idioms & Collocations",
+        "items": [
+          {
+            "type": "abcd",
+            "tag": "Grammar",
+            "q": "It is imperative that every candidate _____ the instructions carefully.",
+            "opts": [
+              "read",
+              "reads",
+              "reading",
+              "will read"
+            ],
+            "a": 0,
+            "exp": "Thức giả định: It is imperative that + S + V(nguyên thể)."
+          },
+          {
+            "type": "abcd",
+            "tag": "Idiom",
+            "q": "Having been caught red-handed, he had no choice but to _____ the music.",
+            "opts": [
+              "face",
+              "play",
+              "hear",
+              "make"
+            ],
+            "a": 0,
+            "exp": "face the music: chấp nhận chịu hậu quả."
+          }
+        ]
+      }
+    ],
+    "3. Error Identification & Correction": [
+      {
+        "title": "Bài 1: Tìm và sửa lỗi sai trong câu",
+        "items": [
+          {
+            "type": "text",
+            "tag": "Error Correction",
+            "q": "Tìm và sửa lỗi sai (gõ: từ sai -> từ đúng): Neither the manager nor his assistants was informed.",
+            "ans": "was -> were",
+            "exp": "Neither A nor B chia động từ theo chủ ngữ gần nhất (assistants)."
+          }
+        ]
+      }
+    ],
+    "4. Gap-filling (Sentence Insertion)": [
+      {
+        "title": "Bài 1: Điền câu còn thiếu vào đoạn văn",
+        "passage": "Urbanization brings economic growth, yet it poses severe environmental challenges. (1) _____. Consequently, city planners are turning to vertical forests.\n\nA. Green spaces are disappearing to make way for concrete skyscrapers.\nB. Rural areas are experiencing a surge in agricultural exports.",
+        "items": [
+          {
+            "type": "abcd",
+            "tag": "Gap-filling",
+            "q": "Chọn câu phù hợp điền vào vị trí (1):",
+            "opts": [
+              "Câu A",
+              "Câu B",
+              "Cả hai sai",
+              "Không cần điền"
+            ],
+            "a": 0,
+            "exp": "Câu A giải thích nguyên nhân ô nhiễm đô thị."
+          }
+        ]
+      }
+    ],
+    "5. Guided Cloze (Đục lỗ ABCD)": [
+      {
+        "title": "Bài 1: Information Overload",
+        "passage": "In an era of information overload, critical thinking has become an (1) _____ skill. Students must learn to (2) _____ between credible sources and fake news.",
+        "items": [
+          {
+            "type": "abcd",
+            "tag": "Guided Cloze",
+            "q": "Chỗ trống (1):",
+            "opts": [
+              "indispensable",
+              "incurable",
+              "inedible",
+              "inaudible"
+            ],
+            "a": 0,
+            "exp": "indispensable: không thể thiếu."
+          },
+          {
+            "type": "abcd",
+            "tag": "Guided Cloze",
+            "q": "Chỗ trống (2):",
+            "opts": [
+              "discriminate",
+              "eliminate",
+              "nominate",
+              "illuminate"
+            ],
+            "a": 0,
+            "exp": "discriminate between: phân biệt rạch ròi."
+          }
+        ]
+      }
+    ],
+    "6. Open Cloze (Điền từ tự do)": [
+      {
+        "title": "Bài 1: Đảo ngữ, Giới từ & Từ nối",
+        "passage": "Hardly (1) _____ she arrived at the airport when she realized she had left her passport (2) _____.",
+        "items": [
+          {
+            "type": "text",
+            "tag": "Open Cloze",
+            "q": "Điền 1 từ thích hợp vào chỗ trống (1):",
+            "ans": "had",
+            "exp": "Đảo ngữ Hardly had + S + V3."
+          },
+          {
+            "type": "text",
+            "tag": "Open Cloze",
+            "q": "Điền 1 từ thích hợp vào chỗ trống (2):",
+            "ans": "behind",
+            "exp": "leave sth behind: bỏ quên."
+          }
+        ]
+      }
+    ],
+    "7. Word Formation (Câu đơn)": [
+      {
+        "title": "Bài 1: Biến đổi từ loại trong câu",
+        "items": [
+          {
+            "type": "text",
+            "tag": "Wordform Câu",
+            "q": "The government is taking strict measures to ensure the _____ of rare wildlife. (PRESERVE)",
+            "ans": "preservation",
+            "exp": "Sau mạo từ \"the\" cần danh từ: preservation."
+          },
+          {
+            "type": "text",
+            "tag": "Wordform Câu",
+            "q": "His _____ behavior during the formal meeting shocked everyone. (PROFESSION)",
+            "ans": "unprofessional",
+            "exp": "Tính từ mang nghĩa tiêu cực: unprofessional."
+          }
+        ]
+      }
+    ],
+    "8. Word Formation (Đoạn văn)": [
+      {
+        "title": "Bài 1: Biến đổi từ loại trong đoạn văn",
+        "passage": "The rapid (1. DEVELOP) _____ of artificial intelligence has sparked (2. NUMBER) _____ debates among educators worldwide.",
+        "items": [
+          {
+            "type": "text",
+            "tag": "Wordform Đoạn",
+            "q": "Chỗ trống (1. DEVELOP):",
+            "ans": "development",
+            "exp": "Sau tính từ \"rapid\" cần danh từ: development."
+          },
+          {
+            "type": "text",
+            "tag": "Wordform Đoạn",
+            "q": "Chỗ trống (2. NUMBER):",
+            "ans": "innumerable",
+            "exp": "Tính từ mang nghĩa vô số: innumerable."
+          }
+        ]
+      }
+    ],
+    "9. Sentence Transformation (Viết lại câu)": [
+      {
+        "title": "Bài 1: Bị động khách quan & Đảo ngữ",
+        "items": [
+          {
+            "type": "text",
+            "tag": "Sentence Trans",
+            "q": "People think that the thief escaped through the back window. -> The thief _____",
+            "ans": "is thought to have escaped through the back window",
+            "exp": "Bị động khách quan lệch thì: S + is thought + to have + V3/ed."
+          },
+          {
+            "type": "text",
+            "tag": "Sentence Trans",
+            "q": "She didn’t realize her mistake until she got home. -> Not until _____",
+            "ans": "she got home did she realize her mistake",
+            "exp": "Đảo ngữ Not until."
+          }
+        ]
+      }
+    ],
+    "10. Key Word Transformation (Từ gợi ý)": [
+      {
+        "title": "Bài 1: Viết lại câu dùng từ in hoa",
+        "items": [
+          {
+            "type": "text",
+            "tag": "Key Word Trans",
+            "q": "He was so tired that he couldn’t keep his eyes open. (SUCH) -> Such _____",
+            "ans": "was his tiredness that he couldn’t keep his eyes open",
+            "exp": "Đảo ngữ với Such."
+          },
+          {
+            "type": "text",
+            "tag": "Key Word Trans",
+            "q": "You must accept the fact that she has left you. (TERMS) -> You must _____",
+            "ans": "come to terms with the fact that she has left you",
+            "exp": "Idiom: come to terms with sth."
+          }
+        ]
+      }
+    ],
+    "11. Reading Comprehension & Heading Matching": [
+      {
+        "title": "Bài 1: Đọc hiểu & Nối tiêu đề đoạn văn",
+        "passage": "Paragraph A: Bioluminescence is the production of light by a living organism, found predominantly in marine creatures for camouflage and attracting prey.",
+        "items": [
+          {
+            "type": "abcd",
+            "tag": "Reading",
+            "q": "1. Where is bioluminescence primarily observed?",
+            "opts": [
+              "In ocean creatures",
+              "In desert plants",
+              "In subterranean mammals",
+              "In high-altitude birds"
+            ],
+            "a": 0,
+            "exp": "Marine = sinh vật biển."
+          },
+          {
+            "type": "abcd",
+            "tag": "Heading Matching",
+            "q": "2. Choose the best heading for Paragraph A:",
+            "opts": [
+              "Nature’s Living Lanterns",
+              "The Decline of Marine Ecosystems",
+              "Deep-Sea Mining Risks",
+              "Artificial Light Pollution"
+            ],
+            "a": 0,
+            "exp": "Đoạn văn giới thiệu sinh vật tự phát sáng."
+          }
+        ]
+      }
+    ],
+    "12. Writing (Paragraph & Academic Essay)": [
+      {
+        "title": "Bài 1. Đề thi chuyên Anh Hải Phòng 2026-2027",
+        "passage": "Write a paragraph of about 150 words to express your opinion on the following matter: Some people think that parents should involve their children in the decisions that affect the children themselves while others think that children are not mature enough to weigh the advantages and disadvantages of things sensibly.",
+        "items": [
+          {
+            "type": "essay",
+            "tag": "Essay Writing",
+            "q": "Bài viết của bạn:"
+          }
+        ]
+      }
+    ]
+  },
+  "test": {
+    "🌱 Practice Test — Đại Trà (Vào 10)": [
+      {
+        "title": "Đề 1: Đề Thi Thử Vào Lớp 10 (Đại Trà)",
+        "passage": "PART II: We can protect the environment (2) _____ turning off unused lights.",
+        "items": [
+          {
+            "type": "abcd",
+            "tag": "Ngữ pháp",
+            "q": "1. My brother _____ in Hai Phong since 2020.",
+            "opts": [
+              "has lived",
+              "lived",
+              "lives",
+              "is living"
+            ],
+            "a": 0,
+            "exp": "Since 2020 -> hiện tại hoàn thành."
+          },
+          {
+            "type": "text",
+            "tag": "Open Cloze",
+            "q": "2. Điền từ chỗ trống (2):",
+            "ans": "by",
+            "exp": "by + V-ing."
+          }
+        ]
+      }
+    ],
+    "🔥 Practice Test — Chuyên / HSG": [
+      {
+        "title": "Đề 1: Đề Thi Thử Chuyên Anh Tổng Hợp",
+        "passage": "PART II: Learning a musical instrument (2) _____ a profound impact on brain plasticity.",
+        "items": [
+          {
+            "type": "abcd",
+            "tag": "Lexico-Grammar",
+            "q": "1. It is essential that all applications _____ submitted on time.",
+            "opts": [
+              "be",
+              "are",
+              "were",
+              "will be"
+            ],
+            "a": 0,
+            "exp": "Thức giả định bị động."
+          },
+          {
+            "type": "text",
+            "tag": "Open Cloze",
+            "q": "2. Điền từ chỗ trống (2):",
+            "ans": "has",
+            "exp": "have an impact on."
+          }
+        ]
+      }
+    ]
+  }
+}
